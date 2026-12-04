@@ -31,16 +31,10 @@ namespace LibraryManagement.Domain.Entities
                 throw new BusinessException(LibraryDomainErrorCodes.UserNullInputs);
             }
         }
-        public void PasswordCheck()
+        public void CheckBorrowLimit(int MaxBorrowLimit)
         {
-            if(PasswordHash.Length < 8)
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.PasswordShortLength);
-            }
-        }
-        public void CheckBorrowLimit(int activeBorrowCount)
-        {
-            if (UserBooks.Count >= activeBorrowCount)
+            
+            if (UserBooks.Count >= MaxBorrowLimit)
             {
                 throw new BusinessException(
                     LibraryDomainErrorCodes.BorrowLimitExceeded);

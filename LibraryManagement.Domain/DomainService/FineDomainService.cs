@@ -1,10 +1,5 @@
 ﻿using LibraryManagement.Domain.Entities;
 using LibraryManagement.Domain.Shared;
-using System;
-using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
-
 namespace LibraryManagement.Domain.DomainService
 {
     public class FineDomainService
@@ -20,7 +15,45 @@ namespace LibraryManagement.Domain.DomainService
             }
 
         }
-        public void PayFine(Fine Fine) { }
+        public void PayFine(Fine Fine,int Price) {
+            if (Fine.Price < Price)
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.NotEnoughMoney);
+            }
+            Fine.IsPaid = true;
+        }
+        public void CheckFinePayment(Fine? FineToPay, decimal PaymentAmount)
+        {
+            if (FineToPay is null)
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.FineNotExist);
+            }
+
+            if (FineToPay.IsPaid)
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.FineAlreadyPaid);
+            }
+
+            if (PaymentAmount < FineToPay.Price)
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.NotEnoughMoney);
+            }
+
+            if (FineToPay.UserBook is null || !FineToPay.UserBook.IsReturned)
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.BookNotReturned);
+            }
+        }
+        public decimal CalculateOverduePrice(DateOnly returnDate, DateOnly currentDate, decimal dailyFineAmount)
+        {
+            int overdueDays = currentDate.DayNumber - returnDate.DayNumber;
+            if (overdueDays <= 0)
+            {
+                return 0m;
+            }
+
+            return overdueDays * dailyFineAmount;
+        }
 
     }
 }

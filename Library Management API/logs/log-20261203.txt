@@ -1,0 +1,140 @@
+2026-12-03 14:17:06.774 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 14:17:07.212 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 14:17:07.215 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 14:17:07.459 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 14:17:07.460 +03:00 [INF] Hosting environment: Development
+2026-12-03 14:17:07.460 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 15:57:54.620 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 15:57:55.013 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 15:57:55.015 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 15:57:55.291 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 15:57:55.292 +03:00 [INF] Hosting environment: Development
+2026-12-03 15:57:55.293 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:00:48.687 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:00:49.439 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:00:49.443 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:00:49.581 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:00:49.599 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:00:49.617 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:04:25.337 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:04:25.828 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:04:25.829 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:04:26.080 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:04:26.080 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:04:26.081 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:17:38.275 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:17:38.778 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:17:38.781 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:17:39.089 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:17:39.091 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:17:39.092 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:19:39.190 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:19:39.631 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:19:39.633 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:19:39.688 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:19:39.689 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:19:39.690 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:22:32.787 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:22:33.103 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:22:33.104 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:22:33.149 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:22:33.150 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:22:33.151 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:25:40.755 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:25:41.083 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:25:41.087 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:25:41.194 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:25:41.210 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:25:41.213 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:27:30.658 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:27:31.026 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:27:31.028 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:27:31.394 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:27:31.396 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:27:31.396 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:27:38.489 +03:00 [INF] Request starting HTTP/1.1 POST https://localhost:7199/api/User/Create - application/json 129
+2026-12-03 16:36:19.344 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:36:19.686 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:36:19.688 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:36:19.756 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:36:19.757 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:36:19.758 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:36:28.421 +03:00 [INF] Request starting HTTP/1.1 POST https://localhost:7199/api/User/Create - application/json 129
+2026-12-03 16:38:42.404 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:38:42.730 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:38:42.732 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:38:42.955 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:38:42.956 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:38:42.956 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:38:48.563 +03:00 [INF] Request starting HTTP/1.1 POST https://localhost:7199/api/User/Create - application/json 129
+2026-12-03 16:38:48.645 +03:00 [INF] Executing endpoint 'Library_Management_API.Controllers.UserController.CreateUser (Library Management API)'
+2026-12-03 16:38:48.687 +03:00 [INF] Route matched with {action = "CreateUser", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateUser(LibraryManagement.Application.Contracts.DTOs.User_DTOs.UserCreateDto) on controller Library_Management_API.Controllers.UserController (Library Management API).
+2026-12-03 16:38:48.696 +03:00 [INF] Executed action Library_Management_API.Controllers.UserController.CreateUser (Library Management API) in 4.4659ms
+2026-12-03 16:38:48.698 +03:00 [INF] Executed endpoint 'Library_Management_API.Controllers.UserController.CreateUser (Library Management API)'
+2026-12-03 16:38:48.726 +03:00 [ERR] An unexpected error occurred. Path: /api/User/Create
+System.InvalidOperationException: Unable to resolve service for type 'LibraryManagement.Application.Contracts.Interfaces.IUserAppService' while attempting to activate 'Library_Management_API.Controllers.UserController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method8(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Library_Management_API.GlobalExceptionMiddleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\user\source\repos\Solution1\Library Management API\GlobalExceptionMiddleware\GlobalExceptionMiddleware.cs:line 14
+2026-12-03 16:38:48.771 +03:00 [INF] Request finished HTTP/1.1 POST https://localhost:7199/api/User/Create - 400 null application/json; charset=utf-8 215.1892ms
+2026-12-03 16:38:48.776 +03:00 [INF] Connection id "0HNQH8B1A1F7H", Request id "0HNQH8B1A1F7H:00000001": the application completed without reading the entire request body.
+2026-12-03 16:39:01.662 +03:00 [INF] Request starting HTTP/1.1 POST https://localhost:7199/api/User/Create - application/json 129
+2026-12-03 16:39:01.667 +03:00 [INF] Executing endpoint 'Library_Management_API.Controllers.UserController.CreateUser (Library Management API)'
+2026-12-03 16:39:01.668 +03:00 [INF] Route matched with {action = "CreateUser", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateUser(LibraryManagement.Application.Contracts.DTOs.User_DTOs.UserCreateDto) on controller Library_Management_API.Controllers.UserController (Library Management API).
+2026-12-03 16:39:01.669 +03:00 [INF] Executed action Library_Management_API.Controllers.UserController.CreateUser (Library Management API) in 0.5445ms
+2026-12-03 16:39:01.670 +03:00 [INF] Executed endpoint 'Library_Management_API.Controllers.UserController.CreateUser (Library Management API)'
+2026-12-03 16:39:01.681 +03:00 [ERR] An unexpected error occurred. Path: /api/User/Create
+System.InvalidOperationException: Unable to resolve service for type 'LibraryManagement.Application.Contracts.Interfaces.IUserAppService' while attempting to activate 'Library_Management_API.Controllers.UserController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method8(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Library_Management_API.GlobalExceptionMiddleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\user\source\repos\Solution1\Library Management API\GlobalExceptionMiddleware\GlobalExceptionMiddleware.cs:line 14
+2026-12-03 16:39:01.684 +03:00 [INF] Request finished HTTP/1.1 POST https://localhost:7199/api/User/Create - 400 null application/json; charset=utf-8 22.5403ms
+2026-12-03 16:39:01.685 +03:00 [INF] Connection id "0HNQH8B1A1F7H", Request id "0HNQH8B1A1F7H:00000002": the application completed without reading the entire request body.
+2026-12-03 16:40:33.673 +03:00 [INF] User profile is available. Using 'C:\Users\user\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-03 16:40:34.023 +03:00 [INF] Now listening on: https://localhost:7199
+2026-12-03 16:40:34.025 +03:00 [INF] Now listening on: http://localhost:5183
+2026-12-03 16:40:34.285 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-03 16:40:34.286 +03:00 [INF] Hosting environment: Development
+2026-12-03 16:40:34.287 +03:00 [INF] Content root path: C:\Users\user\source\repos\Solution1\Library Management API
+2026-12-03 16:40:37.353 +03:00 [INF] Request starting HTTP/1.1 POST https://localhost:7199/api/User/Create - application/json 129
+2026-12-03 16:40:37.429 +03:00 [INF] Executing endpoint 'LibraryManagement.Controllers.UserController.CreateUser (Library Management API)'
+2026-12-03 16:40:37.513 +03:00 [INF] Route matched with {action = "CreateUser", controller = "User"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateUser(LibraryManagement.Application.Contracts.DTOs.User_DTOs.UserCreateDto) on controller LibraryManagement.Controllers.UserController (Library Management API).
+2026-12-03 16:40:37.520 +03:00 [INF] Executed action LibraryManagement.Controllers.UserController.CreateUser (Library Management API) in 3.3889ms
+2026-12-03 16:40:37.522 +03:00 [INF] Executed endpoint 'LibraryManagement.Controllers.UserController.CreateUser (Library Management API)'
+2026-12-03 16:40:37.547 +03:00 [ERR] An unexpected error occurred. Path: /api/User/Create
+System.InvalidOperationException: Unable to resolve service for type 'LibraryManagement.Application.Contracts.Interfaces.IUserAppService' while attempting to activate 'LibraryManagement.Controllers.UserController'.
+   at Microsoft.Extensions.DependencyInjection.ActivatorUtilities.ThrowHelperUnableToResolveService(Type type, Type requiredBy)
+   at lambda_method8(Closure, IServiceProvider, Object[])
+   at Microsoft.AspNetCore.Mvc.Controllers.ControllerFactoryProvider.<>c__DisplayClass6_0.<CreateControllerFactory>g__CreateController|0(ControllerContext controllerContext)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Library_Management_API.GlobalExceptionMiddleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\user\source\repos\Solution1\Library Management API\GlobalExceptionMiddleware\GlobalExceptionMiddleware.cs:line 14
+2026-12-03 16:40:37.582 +03:00 [INF] Request finished HTTP/1.1 POST https://localhost:7199/api/User/Create - 400 null application/json; charset=utf-8 235.9038ms
+2026-12-03 16:40:37.586 +03:00 [INF] Connection id "0HNQH8C1NINLD", Request id "0HNQH8C1NINLD:00000001": the application completed without reading the entire request body.

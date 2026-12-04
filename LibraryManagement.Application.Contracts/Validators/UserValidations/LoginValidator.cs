@@ -1,10 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
+﻿using FluentValidation;
+using LibraryManagement.Application.Contracts.DTOs.User_DTOs;
 namespace LibraryManagement.Application.Contracts.Validators.UserValidations
 {
-    internal class LoginValidator
+    public class LoginValidator : AbstractValidator<LoginDto>
     {
+        public LoginValidator()
+        {
+            RuleFor(x => x.Email)
+                .NotEmpty()
+                .EmailAddress();
+
+            RuleFor(x => x.Password)
+                .NotEmpty()
+                .MinimumLength(8)
+                .WithMessage("Şifre en az 8 karakterli olmalıdır.");
+        }
     }
 }

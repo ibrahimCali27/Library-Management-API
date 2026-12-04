@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Library Management API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+611fe1df49b474fa3e1f9abccd8ab85d0361f150")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a36388eac19de28537af7b5a7df6a7c3eb3af8e6")]
 [assembly: System.Reflection.AssemblyProductAttribute("Library Management API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Library Management API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

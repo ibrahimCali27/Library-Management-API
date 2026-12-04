@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Business_.DTOs.Book_DTOs
+namespace LibraryManagement.Application.Contracts.DTOs.Book_DTOs
 {
     public class BookListFilterDto
     {       

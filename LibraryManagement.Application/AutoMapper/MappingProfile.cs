@@ -1,0 +1,30 @@
+﻿using LibraryManagement.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using AutoMapper;
+using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
+using LibraryManagement.Application.Contracts.DTOs.Auth_DTOs;
+using LibraryManagement.Application.Contracts.DTOs.Fine_DTOs;
+using LibraryManagement.Application.Contracts.DTOs.User_DTOs;
+namespace LibraryManagement.Application.AutoMapper
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile()
+        {
+            CreateMap<User, LoginDto>();
+            CreateMap<User, MembershipUpdateDto>();
+            CreateMap<User,UserBaseDto>();
+
+            CreateMap<Fine, FineDto>();
+            CreateMap<Fine, PayFineDto>();
+            CreateMap<Fine, ViewFineDto>();
+
+            CreateMap<Book, BookBaseDto>();
+            CreateMap<UserBook, BookReturnDto>();
+            CreateMap<Book, BookListFilterDto>();
+
+        }
+    }
+}

@@ -1,99 +1,80 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using LibraryManagement.Application.Contracts;
+using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
+using LibraryManagement.Application.Contracts.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Library_Management_API.Controllers
+namespace LibraryManagement.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    public class BookController : ControllerBase
+    public class BookController(IBookAppService bookService) : ControllerBase
     {
-        private readonly IBookService _BookService;
-
-        public BookController(IBookService BookService)
+        [HttpPut("borrow-book/{bookId:int}")]
+        public async Task<IActionResult> BorrowBookAsync(
+            [FromRoute] int bookId)
         {
-            _BookService = BookService;
+            var result = await bookService.BorrowBookAsync(bookId);
+            return ToActionResult(result);
         }
 
-        [Authorize]
-        [HttpPut("{UserId}/borrow-book/{BookId}")]
-        public async Task<IActionResult> BorrowBookAsync(int UserId, int BookId, BorrowBooksDto dto)
-        {
-            var result = await _BookService.BorrowBookAsync(UserId, BookId, dto);
-
-            if (!result)
-                return BadRequest();
-
-            return Ok("Book borrowed successfully.");
-        }
-        [Authorize]
         [HttpPut("return-book")]
-        public async Task<IActionResult> ReturnBookAsync(ReturnBooksDto dto)
+        public async Task<IActionResult> ReturnBookAsync(
+            [FromBody] BookReturnDto dto)
         {
-            var result = await _BookService.ReturnBookAsync(dto);
-
-            if (!result)
-                return BadRequest();
-
-            return Ok("Book returned successfully.");
+            var result = await bookService.ReturnBookAsync(dto);
+            return ToActionResult(result);
         }
-        /// <summary>
-        /// Admin
-        /// </summary>
+
         [Authorize(Roles = "Admin")]
         [HttpPost("add-book")]
-        public async Task<IActionResult> AddBook(AddBooksDto dto)
+        public async Task<IActionResult> AddBookAsync(
+            [FromBody] BookCreateDto dto)
         {
-            var result = await _BookService.AddBookAsync(dto);
-
-
-            if (!result)
-                return BadRequest();
-            return Ok("Book added successfully.");
+            var result = await bookService.BookCreateAsync(dto);
+            return ToActionResult(result);
         }
+
         [Authorize(Roles = "Admin")]
-        [HttpDelete("delete-book")]
-        public async Task<IActionResult> DeleteBookAsync(DeleteBooksDto dto)
+        [HttpDelete("delete-book/{id:int}")]
+        public async Task<IActionResult> DeleteBookAsync(
+            [FromRoute] int id)
         {
-            var result = await _BookService.DeleteBookAsync(dto);
-
-            if (!result)
-                return BadRequest();
-
-            return Ok("Book deleted successfully.");
+            var result = await bookService.DeleteBookAsync(id);
+            return ToActionResult(result);
         }
+
         [Authorize(Roles = "Admin")]
-        [HttpPost("update-book/{id}")]
-        public async Task<IActionResult> UpdateBooksAsync(int id, UpdateBookDto dto)
+        [HttpPut("update-book/{id:int}")]
+        public async Task<IActionResult> UpdateBookAsync(
+            [FromRoute] int id,
+            [FromBody] BookUpdateDto dto
+            )
         {
-            Console.WriteLine(dto.Name);
-            var result = await _BookService.UpdateBookAsync(id, dto);
-
-            if (!result)
-                return BadRequest();
-
-            return Ok("Book updated successfully.");
+            var result = await bookService.UpdateBookAsync(dto);
+            return ToActionResult(result);
         }
-        //[Authorize]
+
         [HttpGet("view-books")]
-        public async Task<IActionResult> ViewBook([FromQuery] ViewBookDto dto)
+        public async Task<IActionResult> ViewBooksAsync(
+            [FromQuery] BookListFilterDto dto)
         {
-            Console.WriteLine("Endpoint çalıştı");
-            var Books = await _BookService.ViewBookAsync(dto);
-
-            if (Books.Count != 0)
-                return Ok(Books);
-
-            return NotFound("No books found for this genre.");
+            var books = await bookService.ViewBookAsync(dto);
+            return Ok(books);
         }
-        [Authorize(Roles = "Admin")]
+
         [HttpGet("view-borrowed-books")]
-        public async Task<IActionResult> ViewBorrowedBook()
+        public async Task<IActionResult> ViewBorrowedBooksAsync()
         {
-            var Books = await _BookService.ViewBorrowedBookAsync();
-            if (Books.Count != 0)
-                return Ok(Books);
-
-            return NotFound("No books found for this genre.");
+            var books = await bookService.ViewBorrowedBookAsync();
+            return Ok(books);
         }
+        private IActionResult ToActionResult<T>(ApiResult<T> result)
+        {
+            int statusCode = int.TryParse(result.Code, out var code) ? code : 200;
+            return StatusCode(statusCode, result);
+        }
+
     }
 }

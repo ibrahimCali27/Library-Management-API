@@ -1,4 +1,4 @@
-﻿namespace Library_Management_API.GlobalExceptionMiddleware
+﻿namespace LibraryManagement.GlobalExceptionMiddleware
 {
     public class GlobalExceptionMiddleware(
         RequestDelegate next,

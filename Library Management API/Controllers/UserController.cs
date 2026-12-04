@@ -1,24 +1,26 @@
-﻿using LibraryManagement.Domain.Entities;
+﻿using LibraryManagement.Application.Contracts.DTOs.User_DTOs;
+using LibraryManagement.Application.Contracts.Interfaces;
+using LibraryManagement.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace Library_Management_API.Controllers
+namespace LibraryManagement.Controllers
 {
     [ApiController]
     [Authorize]
     [Route("api/[controller]")]
     public class UserController : ControllerBase
     {
-        private readonly IUserService _userService;
+        private readonly IUserAppService _userService;
 
-        public UserController(IUserService userService)
+        public UserController(IUserAppService userService)
         {
             _userService = userService;
         }
         [AllowAnonymous]
         [HttpPost("Create")]
-        public async Task<IActionResult> CreateUser(CreateUserDto dto)
+        public async Task<IActionResult> CreateUser(UserCreateDto dto)
         {
             var result = await _userService.CreateUserAsync(dto);
 
@@ -26,7 +28,7 @@ namespace Library_Management_API.Controllers
         }
         [AllowAnonymous]
         [HttpPost("Login")]
-        public async Task<IActionResult> Login(LogInDto dto)
+        public async Task<IActionResult> Login(LoginDto dto)
         {
             var result = await _userService.LoginAsync(dto);
             if (result == null)
@@ -40,24 +42,24 @@ namespace Library_Management_API.Controllers
         }
         [Authorize]
         [HttpPut("Update-User")]
-        public async Task<IActionResult> UpdateUserAsync(UpdateUserDto dto)
+        public async Task<IActionResult> UpdateUserAsync(UserUpdateDto dto)
         {
             var result = await _userService.UpdateUserAsync(dto);
 
-            return result ? Ok() : BadRequest();
+            return Ok(result);
         }
         [Authorize]
         [HttpPut("Update-Membership")]
-        public async Task<IActionResult> UpdateMembershipAsync(UpdateMembershipDto dto)
+        public async Task<IActionResult> UpdateMembershipAsync(MembershipUpdateDto dto)
         {
 
             var result = await _userService.UpdateMembershipAsync(dto);
 
-            return result ? Ok() : BadRequest();
+            return Ok(result);
         }
         [Authorize]
         [HttpDelete("Delete-User")]
-        public async Task<IActionResult> DeleteUserAsync(DeleteUserDto dto)
+        public async Task<IActionResult> DeleteUserAsync()
         {
             var role = User.FindFirst(ClaimTypes.Role)?.Value;
 
@@ -66,12 +68,6 @@ namespace Library_Management_API.Controllers
                 Role = role,
                 IsAdmin = User.IsInRole("Admin")
             });
-        }
-        [Authorize(Roles = "Admin")]
-        [HttpGet("test")]
-        public IActionResult Test()
-        {
-            return Ok("API çalışıyor");
         }
     }
 }

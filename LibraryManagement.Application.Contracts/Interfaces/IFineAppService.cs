@@ -1,16 +1,14 @@
-﻿using Business_.DTOs.Book_DTOs;
-using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
+﻿using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
 using LibraryManagement.Application.Contracts;
 using LibraryManagement.Domain.Entities;
-using Business_.DTOs.Fine_DTOs;
 using LibraryManagement.Application.Contracts.DTOs.Fine_DTOs;
-namespace Business_.Interfaces
+namespace LibraryManagement.Application.Contracts.Interfaces
 {
-    public interface IFineService
+    public interface IFineAppService
     {
-        Task<ApiResult<Fine>> CreateFineAsync();
-        Task<ApiResult<Fine>> UpdateFineAsync();
-        Task<ApiResult<Fine>> PayFineAsync(int UserId,int UserBookId,PayFineDto dto);
-        Task<List<Fine>> ViewFineAsync(ViewFineDto dto);
+        Task<ApiResult<List<FineDto>>> CreateFineAsync();
+        Task<ApiResult<bool>> UpdateFineAsync();
+        Task<ApiResult<Fine>> PayFineAsync(int UserBookId,PayFineDto dto);
+        Task<ApiResult<List<FineDto>>> ViewFineAsync(ViewFineDto dto);
     }
 }

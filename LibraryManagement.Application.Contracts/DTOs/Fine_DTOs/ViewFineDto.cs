@@ -6,6 +6,6 @@ namespace LibraryManagement.Application.Contracts.DTOs.Fine_DTOs
 {
     public class ViewFineDto
     {
-        public int Id {  get; set; }
+        public int Id { get; set; }
     }
 }

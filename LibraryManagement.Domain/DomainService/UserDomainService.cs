@@ -4,7 +4,7 @@ namespace LibraryManagement.Domain.DomainService
 {
     public class UserDomainService
     {
-        public void UserNullCheck(User user)
+        public static void UserNullCheck(User user)
         {
             if (user == null) { throw new BusinessException(LibraryDomainErrorCodes.UserNullInputs); }
         }
@@ -14,15 +14,23 @@ namespace LibraryManagement.Domain.DomainService
                 if (user.Email == null || user.PasswordHash == null) { throw new BusinessException(LibraryDomainErrorCodes.IncorrectInputs); }
             }
         }
-        public void UserNotChanged(User CurrentUser,User UpdatedUser)
+        public void UserIncorrectInput(User UserEntry, User UserDTO)
         {
-           
-            var NotChanged = CurrentUser.Name == UpdatedUser.Name&&
-                            CurrentUser.Email==UpdatedUser.Email&&
-                            CurrentUser.PasswordHash==UpdatedUser.PasswordHash&&
-                            CurrentUser.Surname==UpdatedUser.Surname&&
-                            CurrentUser.MembershipId==UpdatedUser.MembershipId;
-            if (NotChanged) {throw new BusinessException(LibraryDomainErrorCodes.UserNotChanged); }
+            if (UserEntry.Email != UserDTO.Email || UserEntry.PasswordHash != UserDTO.PasswordHash)
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.IncorrectInputs);
+            }
+        }
+        public void UpdateMembershipCheck(User UserUpdate,Membership Membership,int Price)
+        {
+            if (UserUpdate.Membership.BorrowLimit < UserUpdate.UserBooks.Count(x => x.UserId == UserUpdate.Id))
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.BorrowLimitExceeded);
+            }
+            if(Membership.Price > Price)
+            {
+                throw new BusinessException (LibraryDomainErrorCodes.NotEnoughMoney);
+            }
         }
     }
 }

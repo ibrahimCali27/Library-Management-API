@@ -7,6 +7,9 @@
   "Library.Error:10006": "Ödünç alma limiti aşılacağından üyelik değiştirilmemiştir.",
   "Library.Error:10007": "Girdiğiniz e-posta veya şifre yanlış.",
   "Library.Error:10008": "Kullanıcı bilgilerini lütfen giriniz.",
+  "Library.Error:10009": "Üyelik bilgisi girilmemiştir.",
+  "Library.Error:10010": "Bu kısmı sadece adminler kullanabilir.",
+  "Library.Error:10011": "Kullanıcı giriş yapmak zorundadır.",
 
   "Library.Error:20000": "Aradığınız kitap bulunamamıştır.",
   "Library.Error:20001": "Eklemeye çalıştığınız kitap kütüphanede vardır.",
@@ -20,5 +23,7 @@
 
   "Library.Error:40000": "Bu ceza kayıtlarda yoktur.",
   "Library.Error:40001": "Cezayı ödemek için yeterli bakiye yoktur.",
-  "Library.Error:40002": "Cezayı ödemeden önce lütfen kitabı iade ediniz."
+  "Library.Error:40002": "Cezayı ödemeden önce lütfen kitabı iade ediniz.",
+  "Library.Error:40003": "Ceza üretilmemiştir.",
+  "Library.Error:40004": "Ceza çoktan ödenmiştir."
 }

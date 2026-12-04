@@ -1,5 +1,18 @@
-using Library_Management_API.GlobalExceptionMiddleware;
+using AutoMapper;
+using FluentValidation;
+using FluentValidation.TestHelper;
+using LibraryManagement.Application.AutoMapper;
+using LibraryManagement.Application.BusinessLayer;
+using LibraryManagement.Application.BusinessLayer.AppService;
+using LibraryManagement.Application.Contracts.Interfaces;
+using LibraryManagement.Application.Contracts.Validators.BookValidations;
+using LibraryManagement.Application.Contracts.Validators.FineValidation;
+using LibraryManagement.Application.Contracts.Validators.UserValidations;
+using LibraryManagement.Application.Repository;
+using LibraryManagement.Controllers;
+using LibraryManagement.Domain.DomainService;
 using LibraryManagement.EntityFrameworkCore.Library_DbContext;
+using LibraryManagement.GlobalExceptionMiddleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -22,8 +35,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the containe
 builder.Services.AddDbContext<LibraryDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddControllers();
-builder.Host.UseSerilog();
 
+builder.Host.UseSerilog();
+builder.Services.AddAutoMapper(cfg => {}, typeof(Program));
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
     options.InvalidModelStateResponseFactory = context =>
@@ -102,6 +116,33 @@ builder.Services.AddAuthentication(
         }
     };
 });
+builder.Services.AddScoped<IUserAppService, UserAppService>();
+builder.Services.AddScoped<IBookAppService, BookAppService>();
+builder.Services.AddScoped<IFineAppService, FineAppService>();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<FineRepository>();
+builder.Services.AddScoped<BookRepository>();
+builder.Services.AddScoped<UserBookRepository>();
+builder.Services.AddScoped<UserValidationRepository>();
+builder.Services.AddScoped<IJWTAppService, JWTAppService>();
+
+builder.Services.AddScoped<UserDomainService>();
+builder.Services.AddScoped<BorrowDomainService>();
+builder.Services.AddScoped<FineDomainService>();
+
+builder.Services.AddValidatorsFromAssemblyContaining<BookCreateValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<BookListFilterValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<BookUpdateValidator>(); 
+builder.Services.AddValidatorsFromAssemblyContaining<BookReturnValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UserCreateValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UserUpdateValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<LoginValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<FineViewValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<FinePayValidator>();
+
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddAuthorization();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

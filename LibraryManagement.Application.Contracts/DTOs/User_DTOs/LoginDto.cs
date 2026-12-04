@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Business_.DTOs.User_DTOs
+namespace LibraryManagement.Application.Contracts.DTOs.User_DTOs
 {
     public class LoginDto
     {

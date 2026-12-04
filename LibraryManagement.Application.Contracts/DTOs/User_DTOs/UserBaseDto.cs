@@ -18,10 +18,10 @@ namespace LibraryManagement.Application.Contracts.DTOs.User_DTOs
     {
         [MaxLength(255)]
         public string Email { get; set; } = string.Empty;
-        public UserType UserType { get; set; }
+        public UserType UserType { get; set; } = UserType.User;
     }
     public class UserUpdateDto : UserBaseDto
     {
-
+        public int Price { get; set; }
     }
 }

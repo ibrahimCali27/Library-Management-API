@@ -9,13 +9,14 @@ namespace LibraryManagement.Domain.Shared
         private const string Prefix = "Library.Error";
         //Kullanıcı Hesabı Hataları(10xxx)
         public const string UserAlreadyExists = $"{Prefix}:10001";
-        public const string PasswordShortLength = $"{Prefix}:10002";//
         public const string UserNotFound = $"{Prefix}:10003";//
         public const string UserNotChanged = $"{Prefix}:10004";//
-        public const string NoMembershipInfo = $"{Prefix}:10005";
         public const string BorrowLimitExceeded = $"{Prefix}:10006";//
         public const string IncorrectInputs = $"{Prefix}:10007";//
         public const string UserNullInputs = $"{Prefix}:10008";//
+        public const string MembershipNotFound = $"{Prefix}:10009";
+        public const string UserNotAdmin = $"{Prefix}:10010";
+        public const string UserMustLogin = $"{Prefix}:10011";
         //Kitap Hataları(20xxx)
         public const string BookNotFound = $"{Prefix}:20000";
         public const string BookAlreadyExists = $"{Prefix}:20001";
@@ -32,6 +33,8 @@ namespace LibraryManagement.Domain.Shared
         public const string FineNotExist = $"{Prefix}:40000";
         public const string NotEnoughMoney = $"{Prefix}:40001";
         public const string BookNotReturned = $"{Prefix}:40002";
+        public const string FineNotCreated = $"{Prefix}:40003";
+        public const string FineAlreadyPaid = $"{Prefix}:40004";
 
     }
 }

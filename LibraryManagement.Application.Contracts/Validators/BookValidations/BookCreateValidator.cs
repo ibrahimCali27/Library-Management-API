@@ -2,8 +2,7 @@
 using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
 
 namespace LibraryManagement.Application.Contracts.Validators.BookValidations{
-    public class BookCreateValidator
-        : AbstractValidator<BookCreateDto>
+    public class BookCreateValidator: AbstractValidator<BookCreateDto>
     {
         public BookCreateValidator()
         {

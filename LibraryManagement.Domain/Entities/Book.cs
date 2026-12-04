@@ -13,10 +13,10 @@ namespace LibraryManagement.Domain.Entities
         public ICollection<UserBook> UserBooks { get; set; }
         
         
-        public void BookBorrow()
+        public void BookCountCheck()
         {
             if (Count <= 0) { throw new BusinessException(LibraryDomainErrorCodes.BookOutOfStock);}
-            Count=Count-1;
+            Count--;
         }
         public void ReturnBook()
         {

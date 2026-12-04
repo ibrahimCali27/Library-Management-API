@@ -5,19 +5,20 @@ namespace LibraryManagement.Domain.DomainService
 {
     public class BorrowDomainService
     {
-        public UserBook Borrow(User user,Book book,int activeBorrowCount)
+        public UserBook BookBorrow(User user, Book book, int activeBorrowCount)
         {
             user.CheckBorrowLimit(activeBorrowCount);
 
-            book.BookBorrow();
+            book.BookCountCheck();
 
-            return new UserBook
+            var BorrowRecord = new UserBook
             {
                 UserId = user.Id,
                 BookId = book.Id,
                 BorrowDate = DateOnly.FromDateTime(DateTime.Now),
                 ReturnDate = DateOnly.FromDateTime(DateTime.Now).AddDays(7)
             };
+            return BorrowRecord;
         }
         public void Return(User user, UserBook Borrow)
         {
@@ -30,9 +31,10 @@ namespace LibraryManagement.Domain.DomainService
 
             if (Borrow.Fine != null)
             {
-                    Borrow.Fine.FineDate =Borrow.ReturnedDate;
-                    Borrow.Fine.IsReturned = true;
+                Borrow.Fine.FineDate = Borrow.ReturnedDate;
+                Borrow.Fine.IsReturned = true;
             }
         }
+        
     }
 }

@@ -1,0 +1,70 @@
+﻿using LibraryManagement.Domain.Entities;
+using LibraryManagement.Domain.Shared;
+using LibraryManagement.EntityFrameworkCore.Library_DbContext;
+using Microsoft.AspNetCore.Http;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Text;
+
+namespace LibraryManagement.Application.Repository
+{
+    public class FineRepository
+    {
+        private readonly LibraryDbContext _context;
+        private readonly IHttpContextAccessor httpContextAccessor;
+
+        public FineRepository(LibraryDbContext context, IHttpContextAccessor HttpContextAccessor)
+        {
+            _context = context;
+            httpContextAccessor = HttpContextAccessor;
+        }
+        public Task<Fine> GetFineToPay(int UserId,int UserBookId)
+        {
+            return _context.Fines.Include(x => x.UserBook).FirstOrDefaultAsync(x => x.UserBookId == UserBookId && x.UserBook.UserId == UserId);
+        }
+        public async Task<List<Fine>> GetByUserIdAsync(int userId)
+        {
+            return await _context.Fines
+                .Include(f => f.UserBook)
+                .Where(f => f.UserBook != null && f.UserBook.UserId == userId)
+                .ToListAsync();
+        }
+
+        public async Task<List<int>> GetAllUserBookIdsAsync()
+        {
+            return await _context.Fines
+                .Select(f => f.UserBookId)
+                .Distinct()
+                .ToListAsync();
+        }
+
+        public async Task AddAsync(Fine fine)
+        {
+            await _context.Fines.AddAsync(fine);
+        }
+
+        public async Task<List<Fine>> GetFinesWhereBookIsReturnedAsync()
+        {
+            return await _context.Fines
+                .Include(f => f.UserBook)
+                .Where(f => !f.IsReturned && f.UserBook != null && f.UserBook.IsReturned)
+                .ToListAsync();
+        }
+
+        public async Task<Fine> CreateFine(int Id)
+        {
+            var fine = new Fine
+            {
+                UserBookId = Id,
+                Price = LibraryConsts.FineAmountPerDay,
+                FineDate = DateOnly.FromDateTime(DateTime.Now),
+                IsReturned = false,
+                IsPaid = false
+            };
+
+            await AddAsync(fine);
+            return fine;
+        }
+    }
+}

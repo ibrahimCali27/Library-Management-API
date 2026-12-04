@@ -110,3 +110,11 @@ C:\Users\user\source\repos\Solution1\Library Management API\obj\Debug\net10.0\re
 C:\Users\user\source\repos\Solution1\Library Management API\obj\Debug\net10.0\Library Management API.pdb
 C:\Users\user\source\repos\Solution1\Library Management API\obj\Debug\net10.0\Library Management API.genruntimeconfig.cache
 C:\Users\user\source\repos\Solution1\Library Management API\obj\Debug\net10.0\ref\Library Management API.dll
+C:\Users\user\source\repos\Solution1\Library Management API\bin\Debug\net10.0\AutoMapper.dll
+C:\Users\user\source\repos\Solution1\Library Management API\bin\Debug\net10.0\BCrypt-Net-Next.dll
+C:\Users\user\source\repos\Solution1\Library Management API\bin\Debug\net10.0\FluentValidation.dll
+C:\Users\user\source\repos\Solution1\Library Management API\bin\Debug\net10.0\FluentValidation.DependencyInjectionExtensions.dll
+C:\Users\user\source\repos\Solution1\Library Management API\bin\Debug\net10.0\LibraryManagement.Application.Contracts.dll
+C:\Users\user\source\repos\Solution1\Library Management API\bin\Debug\net10.0\LibraryManagement.Application.dll
+C:\Users\user\source\repos\Solution1\Library Management API\bin\Debug\net10.0\LibraryManagement.Application.pdb
+C:\Users\user\source\repos\Solution1\Library Management API\bin\Debug\net10.0\LibraryManagement.Application.Contracts.pdb

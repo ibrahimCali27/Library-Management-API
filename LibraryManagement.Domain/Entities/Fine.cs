@@ -14,24 +14,7 @@ namespace LibraryManagement.Domain.Entities
 
         public void BookIsReturned()
         {
-            if (!IsReturned) { throw new BusinessException(LibraryDomainErrorCodes.BookNotReturned); }
-        }
-        public void UpdatePrice(UserBook borrow)
-        {
-            if (borrow.IsReturned)
-            {
-                return;
-            }
-
-            var overdueDays =
-                DateOnly.FromDateTime(DateTime.Now).DayNumber -
-                borrow.ReturnDate.DayNumber;
-
-            if (overdueDays > 0)
-            {
-                Price = overdueDays *
-                        LibraryConsts.FineAmountPerDay;
-            }
+            if (IsReturned==false) { throw new BusinessException(LibraryDomainErrorCodes.BookNotReturned); }
         }
 
     } 
