@@ -18,13 +18,7 @@ namespace LibraryManagement.EntityFrameworkCore.EntityTypeConfiguration
             builder.Property(x=>x.ReturnDate).IsRequired();
 
             builder.Property(x => x.IsReturned).IsRequired();
-
-            builder.HasOne(x => x.Book).WithMany().HasForeignKey(x=>x.BookId).OnDelete(DeleteBehavior.Restrict);
-            
-            builder.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-            
-            builder.HasOne(x => x.Fine).WithOne(x => x.UserBook);
+          
 
         }
     }

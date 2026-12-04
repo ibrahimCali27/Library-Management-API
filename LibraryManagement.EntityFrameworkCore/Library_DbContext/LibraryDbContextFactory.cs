@@ -1,13 +1,22 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
-namespace LibraryManagement.EntityFrameworkCore.Library_DbContext {
+namespace LibraryManagement.EntityFrameworkCore.Library_DbContext
+{
     public class LibraryDbContextFactory : IDesignTimeDbContextFactory<LibraryDbContext>
     {
         public LibraryDbContext CreateDbContext(string[] args)
         {
+            var basePath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "..",
+                "LibraryManagement"
+            );
+
+            Console.WriteLine($"Base Path: {basePath}");
+
             var configuration = new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
+                .SetBasePath(basePath)
                 .AddJsonFile("appsettings.json")
                 .Build();
 
