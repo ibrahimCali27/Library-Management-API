@@ -16,14 +16,21 @@ namespace LibraryManagement.Application.AutoMapper
             CreateMap<User, LoginDto>();
             CreateMap<User, MembershipUpdateDto>();
             CreateMap<User,UserBaseDto>();
+            CreateMap<UserDto, User>();
 
             CreateMap<Fine, FineDto>();
             CreateMap<Fine, PayFineDto>();
             CreateMap<Fine, ViewFineDto>();
 
+            CreateMap<Book, BookDto>().ReverseMap(); 
+            CreateMap<BookCreateDto, Book>();
+            CreateMap<BookUpdateDto, Book>();
+            CreateMap<List<BookDto>, List<Book>>();
+            
             CreateMap<Book, BookBaseDto>();
-            CreateMap<UserBook, BookReturnDto>();
-            CreateMap<Book, BookListFilterDto>();
+            CreateMap<BookDto, Book>();
+            CreateMap<Book, BookDto>();
+            CreateMap<List<BookDto>, List<UserBook>>();
 
         }
     }

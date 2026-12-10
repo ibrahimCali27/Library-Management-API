@@ -22,19 +22,21 @@ namespace LibraryManagement.Domain.Shared
         public const string BookAlreadyExists = $"{Prefix}:20001";
         public const string BookNotChanged = $"{Prefix}:20002";
         public const string BookCountNegative = $"{Prefix}:20003";
-        public const string BookNullInputs = $"{Prefix}:10004";
+        public const string BookNullInputs = $"{Prefix}:20004";
+        public const string ISBNAlreadyExists = $"{Prefix}:20005";
         //Ödünç Hataları(30xxx)
 
         public const string BookOutOfStock = $"{Prefix}:30001";
         public const string BorrowRecordNotFound = $"{Prefix}:30002";
-        public const string BorrowLimitReached = $"{Prefix}:20004";
-        public const string BookAlreadyReturned = $"{Prefix}20005";
+        public const string BorrowLimitReached = $"{Prefix}:30004";
+        public const string BookAlreadyReturned = $"{Prefix}30005";
         //Ceza Hataları(40xxx)
         public const string FineNotExist = $"{Prefix}:40000";
         public const string NotEnoughMoney = $"{Prefix}:40001";
         public const string BookNotReturned = $"{Prefix}:40002";
         public const string FineNotCreated = $"{Prefix}:40003";
         public const string FineAlreadyPaid = $"{Prefix}:40004";
+
 
     }
 }

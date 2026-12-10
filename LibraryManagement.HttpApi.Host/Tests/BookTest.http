@@ -1,6 +1,6 @@
 ﻿@LibraryManagement_HostAddress = https://localhost:7199
 @Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJhYmNkZWZnaGlAaG90bWFpbC5jb20iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiZXhwIjoxNzkzNzEwNTkxLCJpc3MiOiJodHRwczovL2FwaS5pYnJhaGltY2FsaS5jb20iLCJhdWQiOiJodHRwczovL3d3dy5pYnJhaGltY2FsaS5jb20ifQ.42wnnLpWlCKkRb2gkUz_vKJL-AZ-v5VTAlypTM9THrM
-POST {{LibraryManagement_HostAddress}}/api/Book/add-book
+POST {{LibraryManagement_HostAddress}}/api/books
 Authorization: Bearer {{Token}}
 Content-Type:application/json
 {
@@ -11,7 +11,7 @@ Content-Type:application/json
   "BookISBN":"1234567891236"
 }
 ###
-POST {{LibraryManagement_HostAddress}}/api/Book/update-book/1
+PUT {{LibraryManagement_HostAddress}}/api/books/{id}
 Authorization: Bearer {{Token}}
 Content-Type:application/json
 {
@@ -23,7 +23,7 @@ Content-Type:application/json
 }
 
 ###
-PUT {{LibraryManagement_HostAddress}}/api/Book/2/borrow-book/2
+PUT {{LibraryManagement_HostAddress}}/api/books/{id}/borrow
 Authorization: Bearer {{Token}}
 Content-Type:application/json
 {
@@ -31,7 +31,7 @@ Content-Type:application/json
 }
 
 ###
-PUT {{LibraryManagement_HostAddress}}/api/Book/return-book
+PUT {{LibraryManagement_HostAddress}}/api/borrows/{id}/return
 Authorization: Bearer {{Token}}
 Content-Type:application/json
 {
@@ -40,14 +40,14 @@ Content-Type:application/json
   "BookId":2
 }
 ###
-DELETE {{LibraryManagement_HostAddress}}/api/Book/delete-book
+DELETE {{LibraryManagement_HostAddress}}/api/books/{id}
 Authorization: Bearer {{Token}}
 Content-Type:application/json
 {
   "BookId":1
 }
 ###
-GET {{LibraryManagement_HostAddress}}/api/Book/view-borrowed-books
+GET {{LibraryManagement_HostAddress}}/api/borrows/me
 Authorization: Bearer {{Token}}
 ###
 GET {{LibraryManagement_HostAddress}}/api/Book/view-books?Genre=Genre1

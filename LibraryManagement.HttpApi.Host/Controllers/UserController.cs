@@ -9,7 +9,7 @@ namespace LibraryManagement.Controllers
 {
     [ApiController]
     [Authorize]
-    [Route("api/[controller]")]
+    [Route("api")]
     public class UserController : ControllerBase
     {
         private readonly IUserAppService _userService;
@@ -19,15 +19,15 @@ namespace LibraryManagement.Controllers
             _userService = userService;
         }
         [AllowAnonymous]
-        [HttpPost("Create")]
+        [HttpPost("auth/register")]
         public async Task<IActionResult> CreateUser(UserCreateDto dto)
         {
-            var result = await _userService.CreateUserAsync(dto);
+            var result = await _userService.CreateAsync(dto);
 
             return Ok(result);
         }
         [AllowAnonymous]
-        [HttpPost("Login")]
+        [HttpPost("auth/login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
             var result = await _userService.LoginAsync(dto);
@@ -41,33 +41,21 @@ namespace LibraryManagement.Controllers
             return Ok(result);
         }
         [Authorize]
-        [HttpPut("Update-User")]
+        [HttpPut("users/me")]
         public async Task<IActionResult> UpdateUserAsync(UserUpdateDto dto)
         {
-            var result = await _userService.UpdateUserAsync(dto);
+            var result = await _userService.UpdateAsync(dto);
 
             return Ok(result);
         }
         [Authorize]
-        [HttpPut("Update-Membership")]
+        [HttpPut("users/me/membership")]
         public async Task<IActionResult> UpdateMembershipAsync(MembershipUpdateDto dto)
         {
 
             var result = await _userService.UpdateMembershipAsync(dto);
 
             return Ok(result);
-        }
-        [Authorize]
-        [HttpDelete("Delete-User")]
-        public async Task<IActionResult> DeleteUserAsync()
-        {
-            var role = User.FindFirst(ClaimTypes.Role)?.Value;
-
-            return Ok(new
-            {
-                Role = role,
-                IsAdmin = User.IsInRole("Admin")
-            });
         }
     }
 }

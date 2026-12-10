@@ -1,4 +1,4 @@
-﻿using LibraryManagement.Application.Contracts;
+﻿using LibraryManagement.Application.Contracts.ApiResults;
 using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
 using LibraryManagement.Application.Contracts.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -8,69 +8,75 @@ namespace LibraryManagement.Controllers
 {
     [Authorize]
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api")]
     public class BookController(IBookAppService bookService) : ControllerBase
     {
-        [HttpPut("borrow-book/{bookId:int}")]
+        [HttpPut("api/books/{id}/borrow")]
         public async Task<IActionResult> BorrowBookAsync(
             [FromRoute] int bookId)
         {
-            var result = await bookService.BorrowBookAsync(bookId);
+            var result = await bookService.BorrowAsync(bookId);
             return ToActionResult(result);
         }
 
-        [HttpPut("return-book")]
+        [HttpPut("api/borrows/{id}/return")]
         public async Task<IActionResult> ReturnBookAsync(
-            [FromBody] BookReturnDto dto)
+            [FromBody] int borrowId)
         {
-            var result = await bookService.ReturnBookAsync(dto);
+            var result = await bookService.ReturnAsync(borrowId);
             return ToActionResult(result);
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpPost("add-book")]
+        [HttpPost("books")]
         public async Task<IActionResult> AddBookAsync(
             [FromBody] BookCreateDto dto)
         {
-            var result = await bookService.BookCreateAsync(dto);
+            var result = await bookService.CreateAsync(dto);
             return ToActionResult(result);
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpDelete("delete-book/{id:int}")]
+        [HttpDelete("books/{id}")]
         public async Task<IActionResult> DeleteBookAsync(
             [FromRoute] int id)
         {
-            var result = await bookService.DeleteBookAsync(id);
-            return ToActionResult(result);
+            var result = await bookService.DeleteAsync(id);
+            return Ok(result);
         }
 
         [Authorize(Roles = "Admin")]
-        [HttpPut("update-book/{id:int}")]
+        [HttpPut("books/{id}")]
         public async Task<IActionResult> UpdateBookAsync(
             [FromRoute] int id,
             [FromBody] BookUpdateDto dto
             )
         {
-            var result = await bookService.UpdateBookAsync(dto);
+            var result = await bookService.UpdateAsync(id,dto);
             return ToActionResult(result);
         }
 
-        [HttpGet("view-books")]
-        public async Task<IActionResult> ViewBooksAsync(
-            [FromQuery] BookListFilterDto dto)
+        [HttpGet("books")]
+        public async Task<IActionResult> GetListAsync(
+            [FromQuery] BookListSearchDto dto)
         {
-            var books = await bookService.ViewBookAsync(dto);
+            var books = await bookService.GetListAsync(dto);
             return Ok(books);
         }
-
-        [HttpGet("view-borrowed-books")]
+        [HttpGet("books/{id}")]
+        public async Task<IActionResult> GetBookAsync(
+            [FromQuery] int id)
+        {
+            var book = await bookService.GetAsync(id);
+            return Ok(book);
+        }
+        [HttpGet("borrows/me")]
         public async Task<IActionResult> ViewBorrowedBooksAsync()
         {
-            var books = await bookService.ViewBorrowedBookAsync();
+            var books = await bookService.GetMyBorrowsAsync();
             return Ok(books);
         }
-        private IActionResult ToActionResult<T>(ApiResult<T> result)
+        private IActionResult ToActionResult<T>(ApiResults<T> result)
         {
             int statusCode = int.TryParse(result.Code, out var code) ? code : 200;
             return StatusCode(statusCode, result);

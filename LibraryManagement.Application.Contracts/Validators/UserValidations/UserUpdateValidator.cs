@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using LibraryManagement.Application.Contracts.DTOs.User_DTOs;
+using LibraryManagement.Domain.Shared;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,24 +12,26 @@ namespace LibraryManagement.Application.Contracts.Validators.UserValidations
         public UserUpdateValidator()
         {
             RuleFor(x => x.Name)
-                .NotEmpty()
-                .WithMessage("İsim boş bırakılamaz.")
-                .MinimumLength(3)
-                .WithMessage("İsim en az 3 karakter olmalıdır.");
+                .MinimumLength(LibraryConsts.NameMinLength)
+                .WithMessage($"İsim en az {LibraryConsts.NameMinLength} karakter olmalıdır.").
+                MaximumLength(LibraryConsts.NameMaxLength)
+                .WithMessage($"İsim en fazla {LibraryConsts.NameMinLength} karakter olmalıdır.");
 
-            RuleFor(x => x.Surname)
-                .NotEmpty()
-                .WithMessage("Soyisim boş bırakılamaz.");
+            RuleFor(x => x.Surname);
 
             RuleFor(x => x.Password)
-                .NotEmpty()
-                .WithMessage("Şifre boş bırakılamaz.")
-                .MinimumLength(8)
-                .WithMessage("Şifre en az 8 karakterli olmalıdır.");
+                .MinimumLength(LibraryConsts.PasswordMinLength)
+                .WithMessage($"Şifre en az {LibraryConsts.PasswordMinLength} karakterli olmalıdır.");
 
-            RuleFor(X => X.MembershipType)
-                .NotEmpty()
-                .WithMessage("Bir üyelik seçilmelidir.");
+        }
+    }
+    public class MembershipUpdateValidator : AbstractValidator<MembershipUpdateDto>
+    {
+        public MembershipUpdateValidator()
+        {
+            RuleFor(x => x.MembershipType).NotEmpty();
+
+            RuleFor(x => x.Price).GreaterThanOrEqualTo(0);
 
         }
     }

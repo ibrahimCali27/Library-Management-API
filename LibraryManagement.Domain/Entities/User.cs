@@ -1,12 +1,8 @@
 ﻿using LibraryManagement.Domain.Shared;
+using LibraryManagement.Domain.Shared.Enums;
 
 namespace LibraryManagement.Domain.Entities
 {
-    public enum UserType
-    {
-        User = 0,
-        Admin = 1
-    }
     public class User
     {
         public int Id { get; set; }
@@ -16,8 +12,10 @@ namespace LibraryManagement.Domain.Entities
         public string Name { get; set; }
         public string Surname { get; set; }
         public DateOnly RegisterDate { get; set; }
+
         public int MembershipId { get; set; }
         public Membership Membership { get; set; }
+        
         public ICollection<UserBook> UserBooks { get; set; }
 
 
@@ -31,14 +29,13 @@ namespace LibraryManagement.Domain.Entities
                 throw new BusinessException(LibraryDomainErrorCodes.UserNullInputs);
             }
         }
-        public void CheckBorrowLimit(int MaxBorrowLimit)
+        public void CheckBorrowLimit(int activeBorrowCount)
         {
-            
-            if (UserBooks.Count >= MaxBorrowLimit)
-            {
-                throw new BusinessException(
-                    LibraryDomainErrorCodes.BorrowLimitExceeded);
-            }
+            if (Membership is null)
+                throw new BusinessException(LibraryDomainErrorCodes.MembershipNotFound);
+
+            if (!Membership.IsUnlimited && activeBorrowCount >= Membership.BorrowLimit)
+                throw new BusinessException(LibraryDomainErrorCodes.BorrowLimitExceeded);
         }
     }
 }

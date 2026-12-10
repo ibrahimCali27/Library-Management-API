@@ -10,9 +10,7 @@ namespace LibraryManagement.Application.Contracts.DTOs.Book_DTOs
         public string Name { get; set; }
         public string Writer { get; set; }
         public string Genre { get; set; }
-        [Range(1, int.MaxValue)]
         public int Count { get; set; }
-        [StringLength(13)]
         public string BookISBN { get; set; }
     }
     public class BookCreateDto : BookBaseDto { }

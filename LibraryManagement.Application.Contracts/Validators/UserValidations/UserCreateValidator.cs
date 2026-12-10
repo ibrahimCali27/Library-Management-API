@@ -1,8 +1,6 @@
 ﻿using FluentValidation;
 using LibraryManagement.Application.Contracts.DTOs.User_DTOs;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using LibraryManagement.Domain.Shared;
 
 namespace LibraryManagement.Application.Contracts.Validators.UserValidations
 {
@@ -13,8 +11,10 @@ namespace LibraryManagement.Application.Contracts.Validators.UserValidations
             RuleFor(x => x.Name)
                 .NotEmpty()
                 .WithMessage("İsim boş bırakılamaz.")
-                .MinimumLength(3)
-                .WithMessage("İsim en az 3 karakter olmalıdır.");
+                .MinimumLength(LibraryConsts.NameMinLength)
+                .WithMessage($"İsim en az {LibraryConsts.NameMinLength} karakter olmalıdır.").
+                MaximumLength(LibraryConsts.NameMaxLength)
+                .WithMessage($"İsim en fazla {LibraryConsts.NameMinLength} karakter olmalıdır.");
 
             RuleFor(x => x.Email)
                 .NotEmpty()
@@ -26,8 +26,8 @@ namespace LibraryManagement.Application.Contracts.Validators.UserValidations
             
             RuleFor(x=>x.Password)
                 .NotEmpty()
-                .MinimumLength(8)
-                .WithMessage("Şifre en az 8 karakterli olmalıdır.");
+                .MinimumLength(LibraryConsts.PasswordMinLength)
+                .WithMessage($"Şifre en az {LibraryConsts.PasswordMinLength} karakterli olmalıdır.");
 
             RuleFor(X => X.MembershipType)
                 .NotEmpty()

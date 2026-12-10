@@ -1,0 +1,44 @@
+﻿@LibraryManagement_HostAddress = https://localhost:7199
+@Token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJhYmNkZWZnaGloQGhvdG1haWwuY29tIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsImV4cCI6MTc5NjM4ODk1MywiaXNzIjoiaHR0cHM6Ly9hcGkuaWJyYWhpbWNhbGkuY29tIiwiYXVkIjoiaHR0cHM6Ly93d3cuaWJyYWhpbWNhbGkuY29tIn0.II939OdadaACBKlYn7TI24MEI4_12wozqCgESlCKJFs
+POST {{LibraryManagement_HostAddress}}/api/auth/register
+Content-Type: application/json
+{
+  "Name":"İbrahim",
+  "Surname":"Çalı",
+  "Email":"abcdefghi@hotmail.com",
+  "Password":" ",
+  "MembershipType":2
+}
+###
+POST {{LibraryManagement_HostAddress}}/api/auth/login
+Content-Type:application/json
+{
+  "Email":"abcdefghih@hotmail.com",
+  "Password":"123456789"
+}
+###
+POST {{LibraryManagement_HostAddress}}/api/auth/login
+Content-Type:application/json
+{
+  "Email":"abcdefghih@hotmail.com",
+  "Password":"1234567890"
+}
+###
+PUT {{LibraryManagement_HostAddress}}/api/users/me
+Authorization: Bearer {{Token}}
+Content-Type:application/json
+{
+  "Id":1,
+  "Name":"asd",
+  "Surname":"Çalı",
+  "Password":"1234567890"
+}
+###
+PUT {{LibraryManagement_HostAddress}}/api/users/me/membership
+Authorization: Bearer {{Token}}
+Content-Type:application/json
+{
+  "UserId":1,
+  "MembershipType":1,
+  "Price":100
+}

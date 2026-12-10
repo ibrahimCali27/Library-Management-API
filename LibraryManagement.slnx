@@ -1,8 +1,8 @@
 <Solution>
-  <Project Path="Library Management API/LibraryManagement.csproj" Id="42a1351a-991b-478c-9529-15cadb1e23cc" />
   <Project Path="LibraryManagement.Application.Contracts/LibraryManagement.Application.Contracts.csproj" />
   <Project Path="LibraryManagement.Application/LibraryManagement.Application.csproj" />
   <Project Path="LibraryManagement.Domain.Shared/LibraryManagement.Domain.Shared.csproj" />
   <Project Path="LibraryManagement.Domain/LibraryManagement.Domain.csproj" />
   <Project Path="LibraryManagement.EntityFrameworkCore/LibraryManagement.EntityFrameworkCore.csproj" />
+  <Project Path="LibraryManagement.HttpApi.Host/LibraryManagement.HttpApi.Host.csproj" />
 </Solution>

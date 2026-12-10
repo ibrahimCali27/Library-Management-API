@@ -15,7 +15,7 @@ namespace LibraryManagement.Domain.DomainService
             }
 
         }
-        public void PayFine(Fine Fine,int Price) {
+        public void PayFine(Fine Fine,decimal Price) {
             if (Fine.Price < Price)
             {
                 throw new BusinessException(LibraryDomainErrorCodes.NotEnoughMoney);
@@ -43,13 +43,16 @@ namespace LibraryManagement.Domain.DomainService
             {
                 throw new BusinessException(LibraryDomainErrorCodes.BookNotReturned);
             }
+            FineToPay.IsPaid = true;
+
+            
         }
         public decimal CalculateOverduePrice(DateOnly returnDate, DateOnly currentDate, decimal dailyFineAmount)
         {
             int overdueDays = currentDate.DayNumber - returnDate.DayNumber;
             if (overdueDays <= 0)
             {
-                return 0m;
+                throw new BusinessException(LibraryDomainErrorCodes.FineNotCreated);
             }
 
             return overdueDays * dailyFineAmount;

@@ -24,17 +24,17 @@ namespace LibraryManagement.Domain.DomainService
         {
             if (user.Id != Borrow.User.Id)
             {
+                
                 throw new BusinessException(LibraryDomainErrorCodes.BorrowRecordNotFound);
             }
             Borrow.MarkAsReturned();
-            Borrow.Book.ReturnBook();
+            Borrow.Book.AddReturnedBook();
 
             if (Borrow.Fine != null)
             {
-                Borrow.Fine.FineDate = Borrow.ReturnedDate;
                 Borrow.Fine.IsReturned = true;
             }
         }
-        
+
     }
 }

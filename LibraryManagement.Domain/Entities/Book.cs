@@ -18,7 +18,7 @@ namespace LibraryManagement.Domain.Entities
             if (Count <= 0) { throw new BusinessException(LibraryDomainErrorCodes.BookOutOfStock);}
             Count--;
         }
-        public void ReturnBook()
+        public void AddReturnedBook()
         {
             Count++;
         }

@@ -1,6 +1,6 @@
-﻿namespace LibraryManagement.Application.Contracts
+﻿namespace LibraryManagement.Application.Contracts.ApiResults
 {
-    public class ApiResult<T>
+    public class ApiResults<T>
     {
         public bool Success { get; set; }
         public string Code { get; set; }

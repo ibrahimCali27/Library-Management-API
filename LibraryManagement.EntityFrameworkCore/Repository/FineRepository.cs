@@ -1,15 +1,17 @@
 ﻿using LibraryManagement.Domain.Entities;
+using LibraryManagement.Domain.IRepositories;
 using LibraryManagement.Domain.Shared;
 using LibraryManagement.EntityFrameworkCore.Library_DbContext;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity;
+
 using System.Text;
 
-namespace LibraryManagement.Application.Repository
+namespace LibraryManagement.EntityFrameworkCore.Repository
 {
-    public class FineRepository
+    public class FineRepository : IFineRepository
     {
         private readonly LibraryDbContext _context;
         private readonly IHttpContextAccessor httpContextAccessor;
@@ -42,6 +44,7 @@ namespace LibraryManagement.Application.Repository
         public async Task AddAsync(Fine fine)
         {
             await _context.Fines.AddAsync(fine);
+            await _context.SaveChangesAsync();
         }
 
         public async Task<List<Fine>> GetFinesWhereBookIsReturnedAsync()
@@ -64,7 +67,13 @@ namespace LibraryManagement.Application.Repository
             };
 
             await AddAsync(fine);
+            await _context.SaveChangesAsync();
             return fine;
+        }
+
+        public async Task SaveFineDataAsync()
+        {
+            await _context.SaveChangesAsync();
         }
     }
 }

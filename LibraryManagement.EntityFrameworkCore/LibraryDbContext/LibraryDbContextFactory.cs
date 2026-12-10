@@ -7,16 +7,8 @@ namespace LibraryManagement.EntityFrameworkCore.Library_DbContext
     {
         public LibraryDbContext CreateDbContext(string[] args)
         {
-            var basePath = Path.Combine(
-                Directory.GetCurrentDirectory(),
-                "..",
-                "LibraryManagement"
-            );
-
-            Console.WriteLine($"Base Path: {basePath}");
-
             var configuration = new ConfigurationBuilder()
-                .SetBasePath(basePath)
+                .SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile("appsettings.json")
                 .Build();
 

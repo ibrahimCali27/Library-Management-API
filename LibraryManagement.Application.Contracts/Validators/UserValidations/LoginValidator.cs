@@ -1,9 +1,10 @@
 ﻿using FluentValidation;
 using LibraryManagement.Application.Contracts.DTOs.User_DTOs;
+using LibraryManagement.Domain.Shared;
 namespace LibraryManagement.Application.Contracts.Validators.UserValidations
 {
     public class LoginValidator : AbstractValidator<LoginDto>
-    {
+    {   
         public LoginValidator()
         {
             RuleFor(x => x.Email)
@@ -12,8 +13,8 @@ namespace LibraryManagement.Application.Contracts.Validators.UserValidations
 
             RuleFor(x => x.Password)
                 .NotEmpty()
-                .MinimumLength(8)
-                .WithMessage("Şifre en az 8 karakterli olmalıdır.");
+                .MinimumLength(LibraryConsts.PasswordMinLength)
+                .WithMessage($"Şifre en az {LibraryConsts.PasswordMinLength} karakterli olmalıdır.");
         }
     }
 }

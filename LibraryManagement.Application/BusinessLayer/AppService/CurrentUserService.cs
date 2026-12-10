@@ -4,8 +4,9 @@ using System.Security.Claims;
 
 namespace LibraryManagement.Application.BusinessLayer.AppService;
 
-public sealed class CurrentUserService(IHttpContextAccessor httpContextAccessor) : ICurrentUserService
+public class CurrentUserService(IHttpContextAccessor httpContextAccessor) : ICurrentUserService
 {
+    private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
     public ClaimsPrincipal? Principal => httpContextAccessor.HttpContext?.User;
 
     public bool IsAuthenticated => Principal?.Identity?.IsAuthenticated == true;
@@ -16,4 +17,13 @@ public sealed class CurrentUserService(IHttpContextAccessor httpContextAccessor)
 
     public bool IsInRole(string role) =>
         !string.IsNullOrWhiteSpace(role) && (Principal?.IsInRole(role) ?? false);
+    public int GetRequiredUserId()
+    {
+        if (string.IsNullOrWhiteSpace(UserId) || !int.TryParse(UserId, out var userId))
+        {
+            throw new UnauthorizedAccessException("Geçerli bir kullanıcı kimliği bulunamadı.");
+        }
+
+        return userId;
+    }
 }

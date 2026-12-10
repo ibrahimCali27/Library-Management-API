@@ -1,12 +1,11 @@
 ﻿using AutoMapper;
-using LibraryManagement.Application.Contracts;
+using LibraryManagement.Application.Contracts.ApiResults;
 using LibraryManagement.Application.Contracts.DTOs.Fine_DTOs;
 using LibraryManagement.Application.Contracts.Interfaces;
-using LibraryManagement.Application.Repository;
 using LibraryManagement.Domain.DomainService;
 using LibraryManagement.Domain.Entities;
 using LibraryManagement.Domain.Shared;
-using LibraryManagement.EntityFrameworkCore.Library_DbContext;
+using LibraryManagement.EntityFrameworkCore.Repository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -14,7 +13,6 @@ using Microsoft.Extensions.Logging;
 namespace LibraryManagement.Application.BusinessLayer.AppService
 {
     public class FineAppService(
-        LibraryDbContext context,
         ILogger<FineAppService> logger,
         FineRepository fineRepository,
         FineDomainService fineDomainService,
@@ -24,7 +22,6 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         ICurrentUserService currentUser,
         IAuthorizationService? authorizationService = null) : IFineAppService
     {
-        private readonly LibraryDbContext _context = context;
         private readonly ILogger<FineAppService> _logger = logger;
         private readonly FineRepository FineRepository = fineRepository;
         private readonly FineDomainService FineDomainService = fineDomainService;
@@ -35,7 +32,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         private readonly UserValidationRepository UserValidationRepository = userValidationRepository;
 
         // 1. ADMIN İŞLEMİ: Ceza oluşturma
-        public async Task<ApiResult<List<FineDto>>> CreateFineAsync()
+        public async Task<ApiResults<List<FineDto>>> CreateAsync()
         {
             bool isAdmin = _currentUser.IsInRole("Admin");
             if (!isAdmin)
@@ -72,15 +69,14 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
 
             if (createdFines.Count > 0)
             {
-                await _context.SaveChangesAsync();
+                await FineRepository.SaveFineDataAsync();
             }
 
             var resultDtos = Mapper.Map<List<FineDto>>(createdFines);
 
-            return new ApiResult<List<FineDto>>
+            return new ApiResults<List<FineDto>>
             {
                 Success = true,
-                Code = "200",
                 Message = createdFines.Count > 0
                     ? "Cezalar başarıyla oluşturuldu."
                     : "Oluşturulacak yeni ceza bulunamadı.",
@@ -88,7 +84,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             };
         }
 
-        public async Task<ApiResult<Fine>> PayFineAsync(int userBookId, PayFineDto dto)
+        public async Task<ApiResults<Fine>> PayAsync(int userBookId, PayFineDto dto)
         {
             if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
             {
@@ -103,22 +99,19 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
 
             var fineToPay = await FineRepository.GetFineToPay(tokenUserId, userBookId);
             decimal payment = dto.Payment;
-
+            
             FineDomainService.CheckFinePayment(fineToPay, payment);
-            fineToPay.IsPaid = true;
 
-            await _context.SaveChangesAsync();
-
-            return new ApiResult<Fine>
+            await FineRepository.SaveFineDataAsync();
+            return new ApiResults<Fine>
             {
                 Success = true,
-                Code = "200",
                 Message = "Ceza başarıyla ödendi.",
                 Data = fineToPay
             };
         }
 
-        public async Task<ApiResult<bool>> UpdateFineAsync()
+        public async Task<ApiResults<bool>> UpdateAsync()
         {
 
             var today = DateOnly.FromDateTime(DateTime.Now);
@@ -133,8 +126,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                     continue;
                 }
 
-                borrowing.Fine.Price = LibraryConsts.FineAmountPerDay *
-                    (DateOnly.FromDateTime(DateTime.Now).DayNumber - borrowing.Fine.FineDate.DayNumber);
+                borrowing.Fine.Price = FineDomainService.CalculateOverduePrice(DateOnly.FromDateTime(DateTime.Now), borrowing.Fine.FineDate,LibraryConsts.FineAmountPerDay); 
             }
 
             var finesToMarkReturned = await FineRepository
@@ -145,19 +137,18 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 fine.IsReturned = true;
             }
 
-            await _context.SaveChangesAsync();
+            await FineRepository.SaveFineDataAsync();
 
-            return new ApiResult<bool>
+            return new ApiResults<bool>
             {
                 Success = true,
-                Code = "200",
                 Message = "Cezalar gecikme süresine göre güncellendi.",
                 Data = true
             };
         }
 
         // 4. KULLANICI / ADMIN İŞLEMİ: Normal kullanıcı yalnızca kendi ID'sini görür
-        public async Task<ApiResult<List<FineDto>>> ViewFineAsync(ViewFineDto? dto)
+        public async Task<ApiResults<List<FineDto>>> ViewAsync(ViewFineDto? dto)
         {
             if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
             {
@@ -185,10 +176,9 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             var fines = await FineRepository.GetByUserIdAsync(targetUserId);
             var fineDtos = Mapper.Map<List<FineDto>>(fines);
 
-            return new ApiResult<List<FineDto>>
+            return new ApiResults<List<FineDto>>
             {
                 Success = true,
-                Code = "200",
                 Message = "Kullanıcıya ait cezalar aşağıdadır.",
                 Data = fineDtos
             };

@@ -1,12 +1,6 @@
-﻿namespace LibraryManagement.Domain.Entities
+﻿using LibraryManagement.Domain.Shared.Enums;
+namespace LibraryManagement.Domain.Entities
 {
-    public enum MembershipType
-    {
-        Basic = 1,
-        Premium = 2,
-        VIP = 3,
-        Admin = 4
-    }
     public class Membership
     {
         public int Id { get; set; }

@@ -1,4 +1,5 @@
 ﻿using LibraryManagement.Domain.Entities;
+using LibraryManagement.Domain.IRepositories;
 using LibraryManagement.Domain.Shared;
 using LibraryManagement.EntityFrameworkCore.Library_DbContext;
 using Microsoft.AspNetCore.Http;
@@ -7,9 +8,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace LibraryManagement.Application.Repository
+namespace LibraryManagement.EntityFrameworkCore.Repository
 {
-    public class UserBookRepository
+    public class UserBookRepository : IUserBookRepository
     {
         private readonly LibraryDbContext _context;
         private readonly IHttpContextAccessor httpContextAccessor;
@@ -22,6 +23,7 @@ namespace LibraryManagement.Application.Repository
         public async Task AddBorrowRecord(UserBook userBook)
         {
             _context.UserBook.Add(userBook);
+            await _context.SaveChangesAsync();
         }
         public async Task<int> GetBorrowCount(int userId)
         {

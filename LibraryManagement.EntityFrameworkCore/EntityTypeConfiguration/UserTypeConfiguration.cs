@@ -37,9 +37,9 @@ namespace LibraryManagement.EntityFrameworkCore.EntityTypeConfiguration
                    .IsRequired();
 
             builder.HasOne(x => x.Membership)
-                   .WithMany()
-                   .HasForeignKey(x => x.MembershipId)
-                   .OnDelete(DeleteBehavior.Restrict);
+       .WithMany(x => x.Users)
+       .HasForeignKey(x => x.MembershipId)
+       .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasMany(x => x.UserBooks)
                    .WithOne(x => x.User)

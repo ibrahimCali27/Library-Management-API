@@ -3,7 +3,7 @@ using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
 
 namespace LibraryManagement.Application.Contracts.Validators.BookValidations
 {
-    public class BookListFilterValidator : AbstractValidator<BookListFilterDto>
+    public class BookListFilterValidator : AbstractValidator<BookListSearchDto>
     {
         public BookListFilterValidator()
         {
@@ -15,9 +15,6 @@ namespace LibraryManagement.Application.Contracts.Validators.BookValidations
 
             RuleFor(x => x.Genre)
                 .MaximumLength(100);
-
-            RuleFor(x => x.Count)
-                .GreaterThanOrEqualTo(0);
         }
     }
 }

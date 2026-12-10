@@ -1,26 +1,29 @@
 ﻿using AutoMapper;
-using LibraryManagement.Application.Contracts;
+using FluentValidation;
+using LibraryManagement.Application.Contracts.ApiResults;
 using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
 using LibraryManagement.Application.Contracts.DTOs.Fine_DTOs;
 using LibraryManagement.Application.Contracts.Interfaces;
-using LibraryManagement.Application.Repository;
+using LibraryManagement.Application.Contracts.Validators.BookValidations;
+using LibraryManagement.Application.Contracts.Validators.UserValidations;
 using LibraryManagement.Domain.DomainService;
 using LibraryManagement.Domain.Entities;
 using LibraryManagement.Domain.Shared;
-using LibraryManagement.EntityFrameworkCore.Library_DbContext;
+using LibraryManagement.EntityFrameworkCore.Repository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace LibraryManagement.Application.BusinessLayer.AppService
 {
-    public class BookAppService(LibraryDbContext context,ILogger<BookAppService> logger,BorrowDomainService borrowDomainService,
+    public class BookAppService(ILogger<BookAppService> logger,BorrowDomainService borrowDomainService,
         BookRepository bookRepository,UserRepository userRepository,UserBookRepository userBookRepository,IMapper mapper,
         UserValidationRepository userValidationRepository, ICurrentUserService currentUser,
-        IAuthorizationService? authorizationService = null) : IBookAppService
+        IValidator<BookCreateDto> BookCreateValidator, IValidator<BookUpdateDto> BookUpdateValidator, 
+        IValidator<BookListSearchDto> BookListFilterValidator,IAuthorizationService? authorizationService = null) 
+        : IBookAppService
     {
         private readonly ILogger<BookAppService> _logger = logger;
-        private readonly LibraryDbContext _context = context;
         private readonly BorrowDomainService _borrowDomainService=borrowDomainService;
         private readonly BookRepository _bookRepository = bookRepository;
         private readonly UserRepository userRepository = userRepository;
@@ -29,18 +32,13 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         private readonly UserValidationRepository UserValidationRepository = userValidationRepository;
         private readonly ICurrentUserService _currentUser = currentUser;
         private readonly IAuthorizationService? _authorizationService = authorizationService;
+        private readonly IValidator<BookCreateDto> BookCreateValidator = BookCreateValidator;
+        private readonly IValidator<BookUpdateDto> BookUpdateValidator = BookUpdateValidator;
+        private readonly IValidator<BookListSearchDto> BookListFilterValidator = BookListFilterValidator;
 
-        public async Task<ApiResult<UserBook>> BorrowBookAsync(int bookId)
+        public async Task<ApiResults<BookBorrowDto>> BorrowAsync(int bookId)
         {
-            if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserMustLogin);
-            }
-
-            if (!int.TryParse(_currentUser.UserId, out int tokenUserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserNotFound);
-            }
+            
             var book = await _bookRepository.GetBookAsync(bookId);
 
             if (book == null)
@@ -48,8 +46,8 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 throw new BusinessException(
                     LibraryDomainErrorCodes.BookNotFound);
             }
-
-            var user = await userRepository.GetByIdAsync();
+            var UserId = _currentUser.GetRequiredUserId();
+            var user = await userRepository.GetByIdWithMembershipAsync(UserId);
 
             if (user == null)
             {
@@ -57,12 +55,11 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                     LibraryDomainErrorCodes.UserNotFound);
             }
 
-            var activeBorrowCount =
-                await UserBookRepository.GetBorrowCount(int.Parse(_currentUser.UserId));
+            var activeBorrowCount = user.Membership.BorrowLimit;
 
             book.CheckRequiredFields();
             user.UserNullInfoCheck();
-
+            user.CheckBorrowLimit(activeBorrowCount);
             var userBook =
                 _borrowDomainService.BookBorrow(
                     user,
@@ -70,177 +67,160 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                     activeBorrowCount);
 
             await UserBookRepository.AddBorrowRecord(userBook);
-
-            return new ApiResult<UserBook>
+            var UserBook = mapper.Map<BookBorrowDto>(userBook);
+            return new ApiResults<BookBorrowDto> 
             {
                 Success = true,
-                Code = "200",
                 Message = "Kitap başarıyla ödünç alındı.",
-                Data = userBook
+                Data = UserBook
             };
         }
 
-        public async Task<ApiResult<UserBook>> ReturnBookAsync(BookReturnDto dto)
+        public async Task<ApiResults<BookBorrowDto>> ReturnAsync(int UserBookId)
         {
-            if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserMustLogin);
-            }
+            var UserId =int.Parse(_currentUser.UserId);
+            var User = await userRepository.GetByIdWithMembershipAsync(UserId);
+            var borrowRecord = await _bookRepository.GetActiveBorrowAsync(UserBookId);
+            if(User.Id != borrowRecord.UserId) { throw new BusinessException(LibraryDomainErrorCodes.UserNotFound); }
 
-            if (!int.TryParse(_currentUser.UserId, out int tokenUserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserNotFound);
-            }
-            var borrowRecord = await _context.UserBook
-                .FirstOrDefaultAsync(x =>
-                    x.BookId == dto.BookId &&
-                    x.UserId == int.Parse(_currentUser.UserId) &&
-                    !x.IsReturned);
-            
-            if (borrowRecord == null)
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.BorrowRecordNotFound);
-            }
-
-            var book = await _context.Books
-                .FirstOrDefaultAsync(x => x.Id == dto.BookId);
+            var book = await _bookRepository.GetBookByBorrowAsync(UserBookId);
 
             if (book == null)
             {
                 throw new BusinessException(LibraryDomainErrorCodes.BookNotFound);
             }
             book.Count++;
-            borrowRecord.IsReturned = true;
-            borrowRecord.ReturnedDate = DateOnly.FromDateTime(DateTime.Now);
-
-            return new ApiResult<UserBook>
+            _borrowDomainService.Return(User,borrowRecord);
+            await _bookRepository.SaveBookDataAsync();
+            var BorrowRecord = mapper.Map<BookBorrowDto>(borrowRecord);
+            return new ApiResults<BookBorrowDto>
             {
                 Success = true,
-                Code = "200",
                 Message = "Kitap başarıyla geri verildi.",
-                Data = borrowRecord
+                Data = BorrowRecord
             };
         }
 
         //Bu kısımda admin rolü gerekmektedir.
-        public async Task<ApiResult<int>> BookCreateAsync(BookCreateDto dto)
+        public async Task<ApiResults<int>> CreateAsync(BookCreateDto dto)
         {
-            if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
+            var validationResult = await BookCreateValidator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
             {
-                throw new BusinessException(LibraryDomainErrorCodes.UserMustLogin);
+                throw new ValidationException(validationResult.Errors);
             }
-
-            if (!int.TryParse(_currentUser.UserId, out int tokenUserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserNotFound);
-            }
-
-            bool isAdmin = _currentUser.IsInRole("Admin");       
-            if (!isAdmin)
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserNotAdmin);
-            }
-
-            
             await _bookRepository.CheckExistingBookAsync(dto.BookISBN);
-            var Book = _bookRepository.AddBookAsync(dto);
-            return new ApiResult<int>
+            var book =  new Book
+            {
+                Name = dto.Name,
+                Writer = dto.Writer,
+                Genre = dto.Genre,
+                Count = dto.Count,
+                BookISBN = dto.BookISBN
+            };
+            await _bookRepository.AddBookAsync(book);
+            return new ApiResults<int>
             {
                 Success = true,
                 Code = "200",
                 Message = "Kitap başarıyla eklendi.",
-                Data = 1
+                Data = book.Id
             };
         }
 
 
-        public async Task<ApiResult<int>> DeleteBookAsync(int id)
+        public async Task<ApiResult> DeleteAsync(int id)
         {
             await _bookRepository.CheckNonExistingBookAsync(id);
             int deletedRows = await _bookRepository.DeleteBookCountAsync(id);
-
-            return new ApiResult<int>
+            return new ApiResult
             {
                 Success = true,
-                Code = "200",
-                Message = "Kitap başarıyla silindi.",
-                Data = deletedRows
+                Message = "Kitap başarıyla silindi."
             };
         }
-        public async Task<ApiResult<Book>> UpdateBookAsync(BookUpdateDto dto)
+        public async Task<ApiResults<BookDto>> UpdateAsync(int BookId,BookUpdateDto dto)
         {
-            if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
+            var validationResult = await BookUpdateValidator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
             {
-                throw new BusinessException(LibraryDomainErrorCodes.UserMustLogin);
-            }
-
-            if (!int.TryParse(_currentUser.UserId, out int tokenUserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserNotFound);
-            }
-
-            bool isAdmin = _currentUser.IsInRole("Admin");
-            int targetUserId = tokenUserId;
-
-            if (dto is not null)
-            {
-                if (!isAdmin)
-                {
-                    throw new BusinessException(LibraryDomainErrorCodes.UserNotAdmin);
-                }
-                
+                throw new ValidationException(validationResult.Errors);
             }
             await _bookRepository.CheckExistingBookAsync(dto.BookISBN);
-            var UpdatedBook = await _bookRepository.UpdateBookAsync(dto);
+            var ExistingBook = await _bookRepository.UpdateBookAsync(dto.Id,dto.BookISBN);
+            bool noChanges =
+            ExistingBook.Name == dto.Name &&
+            ExistingBook.Writer == dto.Writer &&
+            ExistingBook.Genre == dto.Genre &&
+            ExistingBook.Count == dto.Count &&
+            ExistingBook.BookISBN == dto.BookISBN;
 
-            return new ApiResult<Book>
+            if (noChanges)
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.BookNotChanged);
+            }
+            if (dto.Count < 0) { throw new BusinessException(LibraryDomainErrorCodes.BookCountNegative); }
+            
+            mapper.Map(dto, ExistingBook);
+            await _bookRepository.SaveBookDataAsync();
+            var bookDto = mapper.Map<BookDto>(ExistingBook);
+
+            return new ApiResults<BookDto>
             {
                 Success = true,
-                Code = "200",
                 Message = "Kitap başarıyla güncellendi.",
-                Data = UpdatedBook
+                Data = bookDto
             };
         }
 
-        public async Task<ApiResult<List<BookListFilterDto>>> ViewBookAsync(BookListFilterDto dto)
+        public async Task<ApiResultList<BookDto>> GetListAsync(BookListSearchDto dto)
         {
-            var books = await bookRepository.GetFilteredBooksAsync(dto);
-            if (books.Count == 0)
+            var validationResult = await BookListFilterValidator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
+            {
+                throw new ValidationException(validationResult.Errors);
+            }
+            var books = await bookRepository.GetFilteredBooksAsync(dto.Genre,dto.Writer,dto.Name);
+            var bookDtos = mapper.Map<List<BookDto>>(books);
+            return new ApiResultList<BookDto>
+            {
+                Success = true,
+                Message = "Kitaplar başarıyla bulundu.",
+                Data = bookDtos
+            };
+        }
+
+        public async Task<ApiResults<BookDto>> GetAsync(int id)
+        {
+            var book = _bookRepository.GetBookAsync(id);
+            var Book = Mapper.Map<BookDto>(book);
+            return new ApiResults<BookDto>
+            {
+                Success = true,
+                Message = "Kitaplar başarıyla bulundu.",
+                Data = Book
+            };
+        }
+        public async Task<ApiResultList<BookBorrowDto>> GetMyBorrowsAsync()
+        {
+            var userId = int.Parse(_currentUser.UserId);
+
+            var borrowedBooks = await UserBookRepository.BorrowBooksRecordAsync(userId);
+            if (borrowedBooks.Count == 0)
             {
                 throw new BusinessException(LibraryDomainErrorCodes.BookNotFound);
             }
 
-            return new ApiResult<List<BookListFilterDto>>
+            var bookDtos = mapper.Map<List<BookBorrowDto>>(borrowedBooks);
+
+            return new ApiResultList<BookBorrowDto>
             {
                 Success = true,
-                Code = "200",
                 Message = "Kitaplar başarıyla bulundu.",
-                Data = books
+                Data = bookDtos
             };
         }
 
-        public async Task<ApiResult<List<UserBook>>> ViewBorrowedBookAsync()
-        {
 
-            if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserMustLogin);
-            }
-
-            if (!int.TryParse(_currentUser.UserId, out int tokenUserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserNotFound);
-            }
-            var UserId = int.Parse(_currentUser.UserId);
-            var borrowedBooks =await UserBookRepository.BorrowBooksRecordAsync(UserId);
-
-            return new ApiResult<List<UserBook>>
-            {
-                Success = true,
-                Code = "200",
-                Message = "Kitaplar başarıyla bulundu.",
-                Data = borrowedBooks
-            };
-        }
     }
 }

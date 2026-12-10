@@ -1,14 +1,16 @@
-﻿using FluentValidation;
-using LibraryManagement.Application.Contracts;
+﻿using AutoMapper;
+using FluentValidation;
+using LibraryManagement.Application.Contracts.ApiResults;
 using LibraryManagement.Application.Contracts.DTOs.Auth_DTOs;
 using LibraryManagement.Application.Contracts.DTOs.User_DTOs;
 using LibraryManagement.Application.Contracts.Interfaces;
-using LibraryManagement.Application.Repository;
 using LibraryManagement.Domain.DomainService;
 using LibraryManagement.Domain.Entities;
 using LibraryManagement.Domain.Shared;
+using LibraryManagement.EntityFrameworkCore.Repository;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 
@@ -17,22 +19,24 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
 {
 
     public class UserAppService(UserRepository userRepository,IJWTAppService jwtService,ILogger<UserAppService> logger, IHttpContextAccessor httpContextAccessor,
-        IValidator<UserCreateDto> UserCreateValidator, IValidator<UserUpdateDto> UserUpdateValidator, IValidator<LoginDto> UserLoginValidator,
-        UserDomainService userDomainService, ICurrentUserService currentUser,UserValidationRepository userValidationRepository,
+        IValidator<UserCreateDto> UserCreateValidator, IValidator<UserUpdateDto> UserUpdateValidator, IValidator<LoginDto> UserLoginValidator,IValidator<MembershipUpdateDto> MembershipUpdateValidator,
+        UserDomainService userDomainService, CurrentUserService currentUser,UserValidationRepository userValidationRepository, IMapper mapper,
         IAuthorizationService? authorizationService = null) : IUserAppService
     {
         private readonly IJWTAppService _jwtService = jwtService;
         private readonly ILogger<UserAppService> _logger = logger;
         private readonly UserRepository _userRepository = userRepository;
         private readonly IValidator<UserCreateDto> _UserCreateValidator = UserCreateValidator;
-        private readonly IValidator<UserUpdateDto> _UseruUpdateValidator = UserUpdateValidator;
+        private readonly IValidator<MembershipUpdateDto> MembershipUpdateValidator = MembershipUpdateValidator;
+        private readonly IValidator<UserUpdateDto> _UserUpdateValidator = UserUpdateValidator;
         private readonly IValidator<LoginDto> _loginValidator = UserLoginValidator;
         private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
         private readonly UserDomainService userDomainService = userDomainService;
         private readonly ICurrentUserService _currentUser = currentUser;
         private readonly IAuthorizationService? _authorizationService = authorizationService;
         private readonly UserValidationRepository UserValidationRepository = userValidationRepository;
-        public async Task<ApiResult<AuthResponseDto>> CreateUserAsync(UserCreateDto dto)
+        private readonly IMapper Mapper = mapper;
+        public async Task<ApiResults<AuthResponseDto>> CreateAsync(UserCreateDto dto)
         {
             var validationResult = await _UserCreateValidator.ValidateAsync(dto);
             if (!validationResult.IsValid)
@@ -40,11 +44,14 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var existingUser = await _userRepository.CheckUserExists(dto);
-
+            var existingUser = await _userRepository.CheckUserExists(dto.Email);
+            if (existingUser != null)
+            {
+                throw new BusinessException(
+                    LibraryDomainErrorCodes.UserAlreadyExists);
+            }
             var user = new User
             {
-                UserType = dto.UserType,
                 Name = dto.Name,
                 Surname = dto.Surname,
                 Email = dto.Email,
@@ -54,45 +61,30 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             };
 
             await _userRepository.CreateUserAsync(user);
-
+            var userDto = mapper.Map<UserDto>(user);//Mapping
             var token = _jwtService.GenerateToken(user);
 
-            return new ApiResult<AuthResponseDto>
+            return new ApiResults<AuthResponseDto>
             {
                 Success = true,
-                Code = "200",
                 Message = "Kullanıcı başarıyla oluşturuldu.",
                 Data = new AuthResponseDto
                 {
                     Token = token,
-                    User = user
+                    UserDto = userDto
                 }
             };
         }
 
-        public async Task<ApiResult<UserBaseDto>> UpdateUserAsync(UserUpdateDto dto)
+        public async Task<ApiResults<UserBaseDto>> UpdateAsync(UserUpdateDto dto)
         {
-            if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserMustLogin);
-            }
-
-            if (!int.TryParse(_currentUser.UserId, out int tokenUserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserNotFound);
-            }
-
-            bool isAdmin = _currentUser.IsInRole("Admin");
-            int targetUserId = tokenUserId;
-
-            
-            var validationResult = await _UseruUpdateValidator.ValidateAsync(dto);
+            var validationResult = await _UserUpdateValidator.ValidateAsync(dto);
             if (!validationResult.IsValid)
             {
                 throw new ValidationException(validationResult.Errors);
             }
-            
-            var user = await _userRepository.GetByIdAsync();
+            int userID = _currentUser.GetRequiredUserId();
+            var user = await _userRepository.GetByIdAsync(userID);
             UserDomainService.UserNullCheck(user);
             
             bool samePassword = BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash);
@@ -105,10 +97,9 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);
             }
             await _userRepository.UpdateAsync(user);
-            return new ApiResult<UserBaseDto>
+            return new ApiResults<UserBaseDto>
             {
                 Success = true,
-                Code = "200",
                 Message = "Kullanıcı başarıyla güncellendi.",
                 Data = new UserBaseDto
                 {
@@ -118,17 +109,22 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             };
         }
 
-        public async Task<ApiResult<MembershipUpdateDto>> UpdateMembershipAsync(MembershipUpdateDto dto)
+        public async Task<ApiResults<MembershipUpdateDto>> UpdateMembershipAsync(MembershipUpdateDto dto)
         {
-            var User = await _userRepository.GetByIdAsync();
+            var validationResult = await MembershipUpdateValidator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
+            {
+                throw new ValidationException(validationResult.Errors);
+            }
+            int UserId = _currentUser.GetRequiredUserId();
+            var User = await _userRepository.GetByIdWithMembershipAsync(UserId);
             UserDomainService.UserNullCheck(User);
 
-            await _userRepository.CheckMembershipApproval(dto, User);
-
-            return new ApiResult<MembershipUpdateDto>
+            await _userRepository.CheckMembershipApproval(dto.MembershipType,dto.Price, User);
+            
+            return new ApiResults<MembershipUpdateDto>
             {
                 Success = true,
-                Code = "200",
                 Message = "Üyeliğiniz güncellenmiştir.",
                 Data = new MembershipUpdateDto
                 {
@@ -137,43 +133,36 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 }
             };
         }
-        public async Task<ApiResult<AuthResponseDto>> LoginAsync(LoginDto dto)
+        public async Task<ApiResults<AuthResponseDto>> LoginAsync(LoginDto dto)
         {
-            var user = await _userRepository.LoginUserGetAsync(dto);
+            var validationResult = await _loginValidator.ValidateAsync(dto);
+            if (!validationResult.IsValid)
+            {
+                throw new ValidationException(validationResult.Errors);
+            }
+
+            var user = await _userRepository.LoginUserGetAsync(dto.Email);
 
             UserDomainService.UserNullCheck(user);
 
             bool validPassword = BCrypt.Net.BCrypt.Verify(
                 dto.Password,
                 user.PasswordHash);
-
+            if (!validPassword) throw new BusinessException(LibraryDomainErrorCodes.IncorrectInputs);
             userDomainService.UserNullInput(user);
 
             var token = _jwtService.GenerateToken(user);
-
-            return new ApiResult<AuthResponseDto>
+            var userDto = mapper.Map<UserDto>(user);
+            return new ApiResults<AuthResponseDto>
             {
                 Success = true,
-                Code = "200",
                 Message = "Başarıyla giriş yapıldı.",
                 Data = new AuthResponseDto
                 {
                     Token = token,
-                    User = user
+                    UserDto = userDto
                 }
             };
         }
-
-        /*public async Task<bool> DeleteUserAsync(DeleteUserDto dto)
-        {
-            var user = await _context.Users.FirstOrDefaultAsync(x => x.UserType == dto.Id); 
-            if (user ==null){ _logger.LogWarning("Kullanıcı bulunamadı."); return false; }
-            
-            Console.WriteLine(dto.Id);
-            Console.WriteLine((int)dto.Id);
-
-            _context.Users.Remove(user);
-            return await _context.SaveChangesAsync() > 0;
-        }*/
     }
 }

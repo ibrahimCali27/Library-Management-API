@@ -1,26 +1,18 @@
-using AutoMapper;
 using FluentValidation;
-using FluentValidation.TestHelper;
 using LibraryManagement.Application.AutoMapper;
-using LibraryManagement.Application.BusinessLayer;
 using LibraryManagement.Application.BusinessLayer.AppService;
 using LibraryManagement.Application.Contracts.Interfaces;
 using LibraryManagement.Application.Contracts.Validators.BookValidations;
 using LibraryManagement.Application.Contracts.Validators.FineValidation;
 using LibraryManagement.Application.Contracts.Validators.UserValidations;
-using LibraryManagement.Application.Repository;
-using LibraryManagement.Controllers;
 using LibraryManagement.Domain.DomainService;
 using LibraryManagement.EntityFrameworkCore.Library_DbContext;
-using LibraryManagement.GlobalExceptionMiddleware;
+using LibraryManagement.EntityFrameworkCore.Repository;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
-using Serilog.AspNetCore;
-using Serilog.Sinks.File;
-using System.Net.Http.Headers;
 using System.Text;
 
 Log.Logger = new LoggerConfiguration()
@@ -37,7 +29,7 @@ builder.Services.AddDbContext<LibraryDbContext>(options => options.UseSqlServer(
 builder.Services.AddControllers();
 
 builder.Host.UseSerilog();
-builder.Services.AddAutoMapper(cfg => {}, typeof(Program));
+builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile));
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
     options.InvalidModelStateResponseFactory = context =>
@@ -119,7 +111,7 @@ builder.Services.AddAuthentication(
 builder.Services.AddScoped<IUserAppService, UserAppService>();
 builder.Services.AddScoped<IBookAppService, BookAppService>();
 builder.Services.AddScoped<IFineAppService, FineAppService>();
-builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+builder.Services.AddScoped<CurrentUserService>();
 
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<FineRepository>();
@@ -133,15 +125,8 @@ builder.Services.AddScoped<BorrowDomainService>();
 builder.Services.AddScoped<FineDomainService>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<BookCreateValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<BookListFilterValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<BookUpdateValidator>(); 
-builder.Services.AddValidatorsFromAssemblyContaining<BookReturnValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<UserCreateValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<UserUpdateValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<LoginValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<FineViewValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<FinePayValidator>();
-
+builder.Services.AddSingleton<IErrorMessageProvider, JsonErrorMessageProvider>();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAuthorization();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -152,12 +137,11 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 
 app.UseHttpsRedirection();
-app.UseGlobalExceptionHandler();
+app.UseMiddleware<GlobalExceptionMiddleware>();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-app.UseMiddleware<GlobalExceptionMiddleware>();
 
 app.UseAuthentication();
 app.UseAuthorization();

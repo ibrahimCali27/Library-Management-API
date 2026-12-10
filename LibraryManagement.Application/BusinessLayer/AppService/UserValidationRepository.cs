@@ -1,10 +1,8 @@
 ﻿using LibraryManagement.Application.Contracts.Interfaces;
 using Microsoft.AspNetCore.Authorization;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace LibraryManagement.Application.Repository
+
+namespace LibraryManagement.EntityFrameworkCore.Repository
 {
     public class UserValidationRepository(ICurrentUserService currentUser,
         IAuthorizationService? authorizationService = null)

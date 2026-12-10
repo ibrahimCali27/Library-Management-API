@@ -1,17 +1,19 @@
-﻿using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
-using LibraryManagement.Application.Contracts;
+﻿using LibraryManagement.Application.Contracts.ApiResults;
+using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
 using LibraryManagement.Domain.Entities;
+using LibraryManagement.Domain.Shared;
 
 namespace LibraryManagement.Application.Contracts.Interfaces
 {
     public interface IBookAppService
     {
-        Task<ApiResult<UserBook>> BorrowBookAsync(int BookId);
-        Task<ApiResult<UserBook>> ReturnBookAsync(BookReturnDto dto);
-        Task<ApiResult<int>> BookCreateAsync(BookCreateDto dto);
-        Task<ApiResult<int>> DeleteBookAsync(int id);
-        Task<ApiResult<Book>> UpdateBookAsync(BookUpdateDto dto);
-        Task<ApiResult<List<BookListFilterDto>>> ViewBookAsync(BookListFilterDto dto);
-        Task<ApiResult<List<UserBook>>> ViewBorrowedBookAsync();
+        Task<ApiResults<BookDto>> GetAsync(int id);
+        Task<ApiResultList<BookDto>> GetListAsync(BookListSearchDto filter);
+        Task<ApiResults<int>> CreateAsync(BookCreateDto dto);
+        Task<ApiResults<BookDto>> UpdateAsync(int id, BookUpdateDto dto);
+        Task<ApiResult> DeleteAsync(int id);
+        Task<ApiResults<BookBorrowDto>> BorrowAsync(int bookId);
+        Task<ApiResults<BookBorrowDto>> ReturnAsync(int borrowId);
+        Task<ApiResultList<BookBorrowDto>> GetMyBorrowsAsync();
     }
 }

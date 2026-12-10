@@ -12,5 +12,8 @@ namespace LibraryManagement.Application.Contracts.Interfaces
         bool IsAuthenticated { get; }
         ClaimsPrincipal? Principal { get; }
         bool IsInRole(string role);
+        int GetRequiredUserId();
+
+
     }
 }
