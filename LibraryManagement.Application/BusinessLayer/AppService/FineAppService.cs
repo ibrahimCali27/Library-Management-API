@@ -148,32 +148,9 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         }
 
         // 4. KULLANICI / ADMIN İŞLEMİ: Normal kullanıcı yalnızca kendi ID'sini görür
-        public async Task<ApiResults<List<FineDto>>> ViewAsync(ViewFineDto? dto)
+        public async Task<ApiResults<List<FineDto>>> ViewAsync(int id)
         {
-            if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserMustLogin);
-            }
-
-            if (!int.TryParse(_currentUser.UserId, out int tokenUserId))
-            {
-                throw new BusinessException(LibraryDomainErrorCodes.UserNotFound);
-            }
-
-            bool isAdmin = _currentUser.IsInRole("Admin");
-            int targetUserId = tokenUserId;
-
-            if (dto is not null && dto.Id > 0)
-            {
-                if (!isAdmin && dto.Id != tokenUserId)
-                {
-                    throw new BusinessException(LibraryDomainErrorCodes.UserNotAdmin);
-                }
-
-                targetUserId = dto.Id;
-            }
-
-            var fines = await FineRepository.GetByUserIdAsync(targetUserId);
+            var fines = await FineRepository.GetByUserIdAsync(id);
             var fineDtos = Mapper.Map<List<FineDto>>(fines);
 
             return new ApiResults<List<FineDto>>

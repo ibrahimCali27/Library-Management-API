@@ -10,11 +10,13 @@ namespace LibraryManagement.Controllers
     [Route("api/[controller]")]
     public class FineController : ControllerBase
     {
+        private readonly ICurrentUserService _userAppService;
         private readonly IFineAppService _fineService;
 
-        public FineController(IFineAppService fineService)
+        public FineController(IFineAppService fineService, ICurrentUserService userAppService)
         {
             _fineService = fineService;
+            _userAppService = userAppService;
         }
 
         [Authorize(Roles = "Admin")]
@@ -41,11 +43,26 @@ namespace LibraryManagement.Controllers
         }
         [Authorize]
         [HttpPost("fines/me")]
-        public async Task<IActionResult> ViewFine([FromBody] ViewFineDto dto)
+        [HttpGet("me")]
+        [HttpGet]
+        public async Task<ActionResult<List<FineDto>>> GetFinesAsync([FromQuery] int userId)
         {
-            var fines = await _fineService.ViewAsync(dto);
+            var currentUserId = _userAppService.GetRequiredUserId(); // or claim lookup
+            var isAdmin = User.IsInRole("Admin");
 
-            return Ok(fines);
+            if (userId >= 0)
+            {
+                if (!isAdmin)
+                {
+                    return Forbid();
+                }
+
+                var adminFines = await _fineService.ViewAsync(userId);
+                return Ok(adminFines);
+            }
+
+            var myFines = await _fineService.ViewAsync(currentUserId);
+            return Ok(myFines);
         }
     }
 }

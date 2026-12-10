@@ -9,6 +9,6 @@ namespace LibraryManagement.Application.Contracts.Interfaces
         Task<ApiResults<List<FineDto>>> CreateAsync();
         Task<ApiResults<bool>> UpdateAsync();
         Task<ApiResults<Fine>> PayAsync(int UserBookId,PayFineDto dto);
-        Task<ApiResults<List<FineDto>>> ViewAsync(ViewFineDto dto);
+        Task<ApiResults<List<FineDto>>> ViewAsync(int id);
     }
 }

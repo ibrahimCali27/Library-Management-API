@@ -1,10 +1,7 @@
 using FluentValidation;
-using LibraryManagement.Application.AutoMapper;
 using LibraryManagement.Application.BusinessLayer.AppService;
 using LibraryManagement.Application.Contracts.Interfaces;
 using LibraryManagement.Application.Contracts.Validators.BookValidations;
-using LibraryManagement.Application.Contracts.Validators.FineValidation;
-using LibraryManagement.Application.Contracts.Validators.UserValidations;
 using LibraryManagement.Domain.DomainService;
 using LibraryManagement.EntityFrameworkCore.Library_DbContext;
 using LibraryManagement.EntityFrameworkCore.Repository;

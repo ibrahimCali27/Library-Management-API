@@ -10,16 +10,19 @@
   "Library.Error:10009": "Üyelik bilgisi girilmemiştir.",
   "Library.Error:10010": "Bu kısmı sadece adminler kullanabilir.",
   "Library.Error:10011": "Kullanıcı giriş yapmak zorundadır.",
+  "Library.Error:10012": "Yeni üyelik için yeterli bakiye yok.",
 
   "Library.Error:20000": "Aradığınız kitap bulunamamıştır.",
   "Library.Error:20001": "Eklemeye çalıştığınız kitap kütüphanede vardır.",
   "Library.Error:20002": "Bu kitap için güncellenilebilecek bilgi girilmemiştir.",
   "Library.Error:20003": "Kitap sayısı negatif olamaz.",
   "Library.Error:20004": "Kitap bilgilerini lütfen giriniz.",
+  "Library.Error:20005": "Bu ISBN daha önceden girilmiştir.",
 
   "Library.Error:30000": "Bu kitap kütüphanede yoktur.",
   "Library.Error:30001": "Ödünç kaydı bulunamamıştır.",
   "Library.Error:30002": "Ödünç alma limitine ulaşılmıştır.",
+  "Library.Error:30003": "Bu kitap çoktan ödünç verilmiştir.",
 
   "Library.Error:40000": "Bu ceza kayıtlarda yoktur.",
   "Library.Error:40001": "Cezayı ödemek için yeterli bakiye yoktur.",

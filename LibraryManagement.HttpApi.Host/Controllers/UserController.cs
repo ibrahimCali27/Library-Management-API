@@ -57,5 +57,12 @@ namespace LibraryManagement.Controllers
 
             return Ok(result);
         }
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("DELETE api/users/{id}")]
+        public async Task<IActionResult>DeleteUserAsync(int id)
+        {
+            var result = await _userService.DeleteUserAsync(id);
+            return Ok(result);
+        }
     }
 }

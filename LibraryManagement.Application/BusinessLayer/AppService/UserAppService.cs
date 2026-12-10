@@ -31,7 +31,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         private readonly IValidator<UserUpdateDto> _UserUpdateValidator = UserUpdateValidator;
         private readonly IValidator<LoginDto> _loginValidator = UserLoginValidator;
         private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
-        private readonly UserDomainService userDomainService = userDomainService;
+        private readonly UserDomainService _UserDomainService = userDomainService;
         private readonly ICurrentUserService _currentUser = currentUser;
         private readonly IAuthorizationService? _authorizationService = authorizationService;
         private readonly UserValidationRepository UserValidationRepository = userValidationRepository;
@@ -61,7 +61,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             };
 
             await _userRepository.CreateUserAsync(user);
-            var userDto = mapper.Map<UserDto>(user);//Mapping
+            var userDto = mapper.Map<UserDto>(user);
             var token = _jwtService.GenerateToken(user);
 
             return new ApiResults<AuthResponseDto>
@@ -85,7 +85,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             }
             int userID = _currentUser.GetRequiredUserId();
             var user = await _userRepository.GetByIdAsync(userID);
-            UserDomainService.UserNullCheck(user);
+            _UserDomainService.UserNullCheck(user);
             
             bool samePassword = BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash);
             var NotChanged = user.Name == dto.Name &&
@@ -97,15 +97,12 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);
             }
             await _userRepository.UpdateAsync(user);
+            var UserDto = mapper.Map<UserBaseDto>(user);
             return new ApiResults<UserBaseDto>
             {
                 Success = true,
                 Message = "Kullanıcı başarıyla güncellendi.",
-                Data = new UserBaseDto
-                {
-                    Name = user.Name,
-                    Surname = user.Surname
-                }
+                Data = UserDto
             };
         }
 
@@ -118,19 +115,14 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             }
             int UserId = _currentUser.GetRequiredUserId();
             var User = await _userRepository.GetByIdWithMembershipAsync(UserId);
-            UserDomainService.UserNullCheck(User);
+            _UserDomainService.UserNullCheck(User);
 
             await _userRepository.CheckMembershipApproval(dto.MembershipType,dto.Price, User);
-            
             return new ApiResults<MembershipUpdateDto>
             {
                 Success = true,
                 Message = "Üyeliğiniz güncellenmiştir.",
-                Data = new MembershipUpdateDto
-                {
-                    MembershipType = dto.MembershipType,
-                    Price = dto.Price
-                }
+                Data = dto
             };
         }
         public async Task<ApiResults<AuthResponseDto>> LoginAsync(LoginDto dto)
@@ -143,7 +135,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
 
             var user = await _userRepository.LoginUserGetAsync(dto.Email);
 
-            UserDomainService.UserNullCheck(user);
+            _UserDomainService.UserNullCheck(user);
 
             bool validPassword = BCrypt.Net.BCrypt.Verify(
                 dto.Password,
@@ -163,6 +155,17 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                     UserDto = userDto
                 }
             };
+        }
+        public async Task<ApiResult> DeleteUserAsync(int id)
+        {
+            await _userRepository.CheckDeleteConditionsAsync(id);
+            await _userRepository.DeleteByIdAsync(id);
+            return new ApiResult
+            {
+                Success = true,
+                Message = "Kullanıcı başarıyla silindi."
+            };
+
         }
     }
 }

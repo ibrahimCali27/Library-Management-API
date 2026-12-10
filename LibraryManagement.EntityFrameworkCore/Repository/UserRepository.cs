@@ -51,9 +51,11 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             await _context.SaveChangesAsync();
         }
         //Login Repository
-        public async Task<User?> LoginUserGetAsync(string Email)
+        public async Task<User?> LoginUserGetAsync(string email)
         {
-            return await _context.Users.Include(x => x.Membership).FirstOrDefaultAsync(x => x.Email == Email);
+            return await _context.Users
+                .Include(x => x.Membership)
+                .FirstOrDefaultAsync(x => x.Email == email);
         }
         //UpdateMembership Repository
         public async Task CheckMembershipApproval(MembershipType membershipType,decimal Price,User User)
@@ -69,11 +71,26 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             {
                 throw new BusinessException(LibraryDomainErrorCodes.BorrowLimitExceeded);
             }
-            if (targetMembership.Price > Price) { throw new BusinessException(LibraryDomainErrorCodes.NotEnoughMoney); }
+            if (targetMembership.Price > Price) { throw new BusinessException(LibraryDomainErrorCodes.NotEnoughForMembership); }
             User.MembershipId = targetMembership.Id;
             _context.Users.Update(User);
 
             await _context.SaveChangesAsync();
+        }
+        public async Task DeleteByIdAsync(int id) 
+        {
+            await _context.Users.Where(x=>x.Id == id).ExecuteDeleteAsync();
+            await _context.SaveChangesAsync();
+        }
+        public async Task CheckDeleteConditionsAsync(int id)
+        {
+            var UserBooks = await _context.UserBook
+                .Include(x=>x.Fine)
+                .FirstOrDefaultAsync(x => x.UserId == id);
+            if (UserBooks != null) { }
+            else if(UserBooks.Fine != null){
+
+            }
         }
     }
 }

@@ -13,7 +13,10 @@ public class JsonErrorMessageProvider : IErrorMessageProvider
     public JsonErrorMessageProvider(IHostEnvironment env)
     {
         var path = Path.Combine(env.ContentRootPath, "Localization", "tr.json");
-
+        if (!File.Exists(path))
+        {
+            path = Path.Combine(AppContext.BaseDirectory, "Localization", "tr.json");
+        }
         _messages = File.Exists(path)
             ? JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path))
               ?? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)

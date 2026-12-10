@@ -15,7 +15,6 @@ public class GlobalExceptionMiddleware
         LibraryDomainErrorCodes.MembershipNotFound,
         LibraryDomainErrorCodes.FineNotExist,
         LibraryDomainErrorCodes.BorrowRecordNotFound
-        // Book, Borrow ve Fine modülleri eklendiğinde ilgili NotFound sabitleri buraya eklenir.
     };
 
     private static readonly JsonSerializerOptions JsonOptions = new()

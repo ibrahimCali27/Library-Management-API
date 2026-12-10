@@ -4,7 +4,7 @@ namespace LibraryManagement.Domain.DomainService
 {
     public class UserDomainService
     {
-        public static void UserNullCheck(User user)
+        public void UserNullCheck(User user)
         {
             if (user == null) { throw new BusinessException(LibraryDomainErrorCodes.UserNullInputs); }
         }

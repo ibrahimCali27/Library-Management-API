@@ -1,37 +1,31 @@
-﻿using LibraryManagement.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using AutoMapper;
+﻿using AutoMapper;
+using LibraryManagement.Domain.Entities;
+// İlgili DTO namespace'lerini kendi projene göre düzenle:
 using LibraryManagement.Application.Contracts.DTOs.Book_DTOs;
-using LibraryManagement.Application.Contracts.DTOs.Auth_DTOs;
-using LibraryManagement.Application.Contracts.DTOs.Fine_DTOs;
 using LibraryManagement.Application.Contracts.DTOs.User_DTOs;
-namespace LibraryManagement.Application.AutoMapper
+using LibraryManagement.Application.Contracts.DTOs.Fine_DTOs;
+
+public class MappingProfile : Profile
 {
-    public class MappingProfile : Profile
+    public MappingProfile()
     {
-        public MappingProfile()
-        {
-            CreateMap<User, LoginDto>();
-            CreateMap<User, MembershipUpdateDto>();
-            CreateMap<User,UserBaseDto>();
-            CreateMap<UserDto, User>();
+        // User eşlemeleri
+        CreateMap<User, UserDto>().ReverseMap();
+        CreateMap<User, UserBaseDto>();
+        CreateMap<User, LoginDto>();
+        CreateMap<User, MembershipUpdateDto>();
 
-            CreateMap<Fine, FineDto>();
-            CreateMap<Fine, PayFineDto>();
-            CreateMap<Fine, ViewFineDto>();
+        // Fine eşlemeleri
+        CreateMap<Fine, FineDto>().ReverseMap();
+        CreateMap<Fine, PayFineDto>();
 
-            CreateMap<Book, BookDto>().ReverseMap(); 
-            CreateMap<BookCreateDto, Book>();
-            CreateMap<BookUpdateDto, Book>();
-            CreateMap<List<BookDto>, List<Book>>();
-            
-            CreateMap<Book, BookBaseDto>();
-            CreateMap<BookDto, Book>();
-            CreateMap<Book, BookDto>();
-            CreateMap<List<BookDto>, List<UserBook>>();
 
-        }
+        // Book eşlemeleri
+        CreateMap<Book, BookDto>().ReverseMap();
+        CreateMap<Book, BookBaseDto>();
+        CreateMap<BookCreateDto, Book>();
+        CreateMap<BookUpdateDto, Book>();
+
+        CreateMap<BookDto, UserBook>();
     }
 }

@@ -17,6 +17,7 @@ namespace LibraryManagement.Domain.Shared
         public const string MembershipNotFound = $"{Prefix}:10009";
         public const string UserNotAdmin = $"{Prefix}:10010";
         public const string UserMustLogin = $"{Prefix}:10011";
+        public const string NotEnoughForMembership = $"{Prefix}:10012";
         //Kitap Hataları(20xxx)
         public const string BookNotFound = $"{Prefix}:20000";
         public const string BookAlreadyExists = $"{Prefix}:20001";
@@ -26,10 +27,10 @@ namespace LibraryManagement.Domain.Shared
         public const string ISBNAlreadyExists = $"{Prefix}:20005";
         //Ödünç Hataları(30xxx)
 
-        public const string BookOutOfStock = $"{Prefix}:30001";
-        public const string BorrowRecordNotFound = $"{Prefix}:30002";
-        public const string BorrowLimitReached = $"{Prefix}:30004";
-        public const string BookAlreadyReturned = $"{Prefix}30005";
+        public const string BookOutOfStock = $"{Prefix}:30000";
+        public const string BorrowRecordNotFound = $"{Prefix}:30001";
+        public const string BorrowLimitReached = $"{Prefix}:30002";
+        public const string BookAlreadyReturned = $"{Prefix}30003";
         //Ceza Hataları(40xxx)
         public const string FineNotExist = $"{Prefix}:40000";
         public const string NotEnoughMoney = $"{Prefix}:40001";

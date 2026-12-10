@@ -10,5 +10,6 @@ namespace LibraryManagement.Application.Contracts.Interfaces
         Task<ApiResults<UserBaseDto>> UpdateAsync(UserUpdateDto dto);
         Task<ApiResults<MembershipUpdateDto>> UpdateMembershipAsync(MembershipUpdateDto dto);
         Task<ApiResults<AuthResponseDto>> LoginAsync(LoginDto dto);
+        Task<ApiResult> DeleteUserAsync(int  id);
     }
 }
