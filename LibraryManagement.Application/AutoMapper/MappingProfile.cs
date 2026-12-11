@@ -25,7 +25,8 @@ public class MappingProfile : Profile
         CreateMap<Book, BookBaseDto>();
         CreateMap<BookCreateDto, Book>();
         CreateMap<BookUpdateDto, Book>();
-
+        CreateMap<BookBorrowDto, UserBook>();
+        CreateMap<UserBook, BookBorrowDto>();
         CreateMap<BookDto, UserBook>();
     }
 }

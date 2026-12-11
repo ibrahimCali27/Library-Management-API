@@ -7,11 +7,11 @@ namespace LibraryManagement.Domain.IRepositories
 {
     public interface IFineRepository
     {
-        public Task<Fine> GetFineToPay(int UserId, int UserBookId);
-        public  Task<List<Fine>> GetByUserIdAsync(int userId);
-        public Task<List<int>> GetAllUserBookIdsAsync();
+        public Task<Fine> GetFineToPay(Guid UserId, Guid UserBookId);
+        public  Task<List<Fine>> GetByUserIdAsync(Guid userId);
+        public Task<List<Guid>> GetAllUserBookIdsAsync();
         public Task AddAsync(Fine fine);
         public Task<List<Fine>> GetFinesWhereBookIsReturnedAsync();
-        public Task<Fine> CreateFine(int Id);
+        public Task<Fine> CreateFine(Guid Id);
     }
 }

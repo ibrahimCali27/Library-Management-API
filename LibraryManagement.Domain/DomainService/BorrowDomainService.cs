@@ -5,9 +5,8 @@ namespace LibraryManagement.Domain.DomainService
 {
     public class BorrowDomainService
     {
-        public UserBook BookBorrow(User user, Book book, int activeBorrowCount)
+        public UserBook BookBorrow(User user, Book book)
         {
-            user.CheckBorrowLimit(activeBorrowCount);
 
             book.BookCountCheck();
 

@@ -17,9 +17,9 @@ public class CurrentUserService(IHttpContextAccessor httpContextAccessor) : ICur
 
     public bool IsInRole(string role) =>
         !string.IsNullOrWhiteSpace(role) && (Principal?.IsInRole(role) ?? false);
-    public int GetRequiredUserId()
+    public Guid GetRequiredUserId()
     {
-        if (string.IsNullOrWhiteSpace(UserId) || !int.TryParse(UserId, out var userId))
+        if (string.IsNullOrWhiteSpace(UserId) || !Guid.TryParse(UserId, out var userId))
         {
             throw new UnauthorizedAccessException("Geçerli bir kullanıcı kimliği bulunamadı.");
         }

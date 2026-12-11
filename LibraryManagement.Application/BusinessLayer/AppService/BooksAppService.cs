@@ -36,12 +36,12 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         private readonly IValidator<BookUpdateDto> BookUpdateValidator = BookUpdateValidator;
         private readonly IValidator<BookListSearchDto> BookListFilterValidator = BookListFilterValidator;
 
-        public async Task<ApiResults<BookBorrowDto>> BorrowAsync(int bookId)
+        public async Task<ApiResults<BookBorrowDto>> BorrowAsync(Guid bookId)
         {
             
             var book = await _bookRepository.GetBookAsync(bookId);
 
-            if (book == null)
+            if (book == null || book.IsDeleted)
             {
                 throw new BusinessException(
                     LibraryDomainErrorCodes.BookNotFound);
@@ -55,7 +55,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                     LibraryDomainErrorCodes.UserNotFound);
             }
 
-            var activeBorrowCount = user.Membership.BorrowLimit;
+            var activeBorrowCount = await _bookRepository.GetActiveBorrowByUserAsync(UserId);
 
             book.CheckRequiredFields();
             user.UserNullInfoCheck();
@@ -63,8 +63,8 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             var userBook =
                 _borrowDomainService.BookBorrow(
                     user,
-                    book,
-                    activeBorrowCount);
+                    book
+                    );
 
             await UserBookRepository.AddBorrowRecord(userBook);
             var UserBook = mapper.Map<BookBorrowDto>(userBook);
@@ -76,16 +76,16 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             };
         }
 
-        public async Task<ApiResults<BookBorrowDto>> ReturnAsync(int UserBookId)
+        public async Task<ApiResults<BookBorrowDto>> ReturnAsync(Guid UserBookId)
         {
-            var UserId =int.Parse(_currentUser.UserId);
+            var UserId =Guid.Parse(_currentUser.UserId);
             var User = await userRepository.GetByIdWithMembershipAsync(UserId);
             var borrowRecord = await _bookRepository.GetActiveBorrowAsync(UserBookId);
             if(User.Id != borrowRecord.UserId) { throw new BusinessException(LibraryDomainErrorCodes.UserNotFound); }
 
             var book = await _bookRepository.GetBookByBorrowAsync(UserBookId);
 
-            if (book == null)
+            if (book == null || book.IsDeleted)
             {
                 throw new BusinessException(LibraryDomainErrorCodes.BookNotFound);
             }
@@ -102,7 +102,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         }
 
         //Bu kısımda admin rolü gerekmektedir.
-        public async Task<ApiResults<int>> CreateAsync(BookCreateDto dto)
+        public async Task<ApiResults<Guid>> CreateAsync(BookCreateDto dto)
         {
             var validationResult = await BookCreateValidator.ValidateAsync(dto);
             if (!validationResult.IsValid)
@@ -119,7 +119,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 BookISBN = dto.BookISBN
             };
             await _bookRepository.AddBookAsync(book);
-            return new ApiResults<int>
+            return new ApiResults<Guid>
             {
                 Success = true,
                 Code = "200",
@@ -129,17 +129,17 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         }
 
 
-        public async Task<ApiResult> DeleteAsync(int id)
+        public async Task<ApiResult> DeleteAsync(Guid id)
         {
             await _bookRepository.CheckNonExistingBookAsync(id);
-            int deletedRows = await _bookRepository.DeleteBookCountAsync(id);
+            Guid deletedRows = await _bookRepository.DeleteBookCountAsync(id);
             return new ApiResult
             {
                 Success = true,
                 Message = "Kitap başarıyla silindi."
             };
         }
-        public async Task<ApiResults<BookDto>> UpdateAsync(int BookId,BookUpdateDto dto)
+        public async Task<ApiResults<BookDto>> UpdateAsync(Guid BookId,BookUpdateDto dto)
         {
             var validationResult = await BookUpdateValidator.ValidateAsync(dto);
             if (!validationResult.IsValid)
@@ -190,7 +190,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             };
         }
 
-        public async Task<ApiResults<BookDto>> GetAsync(int id)
+        public async Task<ApiResults<BookDto>> GetAsync(Guid id)
         {
             var book = _bookRepository.GetBookAsync(id);
             var Book = Mapper.Map<BookDto>(book);
@@ -203,7 +203,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         }
         public async Task<ApiResultList<BookBorrowDto>> GetMyBorrowsAsync()
         {
-            var userId = int.Parse(_currentUser.UserId);
+            var userId = Guid.Parse(_currentUser.UserId);
 
             var borrowedBooks = await UserBookRepository.BorrowBooksRecordAsync(userId);
             if (borrowedBooks.Count == 0)

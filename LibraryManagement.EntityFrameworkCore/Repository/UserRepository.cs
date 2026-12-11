@@ -18,14 +18,14 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             _context = context;
         }
         //CreateUser Repository
-        public async Task<User?> GetByIdAsync(int userId)
+        public async Task<User?> GetByIdAsync(Guid userId)
         {
             var User = await _context.Users
                 .FirstOrDefaultAsync(x => x.Id == userId) ?? throw new BusinessException(
                     LibraryDomainErrorCodes.UserNotFound);
             return User;
         }
-        public async Task<User?> GetByIdWithMembershipAsync(int id)
+        public async Task<User?> GetByIdWithMembershipAsync(Guid id)
         {
             return await _context.Users
                 .Include(u => u.Membership)
@@ -77,20 +77,23 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
 
             await _context.SaveChangesAsync();
         }
-        public async Task DeleteByIdAsync(int id) 
+        public async Task DeleteByIdAsync(Guid id) 
         {
             await _context.Users.Where(x=>x.Id == id).ExecuteDeleteAsync();
             await _context.SaveChangesAsync();
         }
-        public async Task CheckDeleteConditionsAsync(int id)
+        public async Task CheckDeleteConditionsAsync(Guid id)
         {
             var UserBooks = await _context.UserBook
                 .Include(x=>x.Fine)
                 .FirstOrDefaultAsync(x => x.UserId == id);
-            if (UserBooks != null) { }
+            if (UserBooks != null) { throw new BusinessException(LibraryDomainErrorCodes.BookNotReturned); }
             else if(UserBooks.Fine != null){
-
+                throw new BusinessException(LibraryDomainErrorCodes.FineMustPaid);
             }
+            var User = await _context.Users.FirstOrDefaultAsync(x => x.Id == id);
+            User.IsDeleted = true;
+            await _context.SaveChangesAsync();
         }
     }
 }

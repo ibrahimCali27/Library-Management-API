@@ -2,10 +2,10 @@
 {
     public class UserBook
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
 
-        public int UserId { get; set; }
-        public int BookId { get; set; }
+        public Guid UserId { get; set; }
+        public Guid BookId { get; set; }
 
         public User User { get; set; }
         public Book Book { get; set; }
@@ -15,6 +15,7 @@
         public bool IsReturned { get; set; } = false;
         public Fine Fine { get; set; }
         public DateOnly ReturnedDate { get; set; }
+        public bool IsDeleted { get; set; }
         public void MarkAsReturned()
         {
             IsReturned = true;

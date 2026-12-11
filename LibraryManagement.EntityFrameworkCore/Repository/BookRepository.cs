@@ -19,7 +19,7 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             httpContextAccessor = HttpContextAccessor;
         }
         //Add Book Repository
-        public async Task CheckNonExistingBookAsync(int id)
+        public async Task CheckNonExistingBookAsync(Guid id)
         {
             var ToBeDeletedBook = await _context.Books.FirstOrDefaultAsync(x => x.Id == id);
             if (ToBeDeletedBook == null)
@@ -27,11 +27,11 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
                 throw new BusinessException(LibraryDomainErrorCodes.BookNotFound);
             }
         }
-        public async Task<Book> GetBookAsync(int BookId)
+        public async Task<Book> GetBookAsync(Guid BookId)
         {
             return await _context.Books.FindAsync(BookId);
         }
-        public async Task<Book> GetBookByBorrowAsync(int borrowId)
+        public async Task<Book> GetBookByBorrowAsync(Guid borrowId)
         {
             return await _context.Books
                 .Include(b => b.UserBooks)
@@ -56,14 +56,15 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
 
             
         }
-        public async Task<int> DeleteBookCountAsync(int id)
+        public async Task<Guid> DeleteBookCountAsync(Guid id)
         {
-            int deletedRows = await _context.Books.Where(x => x.Id == id).ExecuteDeleteAsync();
+            var deletedRows = await _context.Books.FirstOrDefaultAsync(x => x.Id == id);
+            deletedRows.IsDeleted = true;
             await _context.SaveChangesAsync();
-            return deletedRows;
+            return deletedRows.Id;
         }
         //Update Book Repository
-        public async Task<Book> UpdateBookAsync(int Id,string BookISBN)
+        public async Task<Book> UpdateBookAsync(Guid Id,string BookISBN)
         {
             Book ExistingBook = await _context.Books.FirstOrDefaultAsync(x => x.Id == Id);
             if (ExistingBook == null) { throw new BusinessException(LibraryDomainErrorCodes.BookNotFound); }
@@ -71,7 +72,7 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             if(ExistingISBN != null && ExistingISBN.Id != ExistingBook.Id) throw new BusinessException(LibraryDomainErrorCodes.ISBNAlreadyExists);
             return ExistingBook;
         }
-        public async Task CheckUpdatedBook(string ISBN,int ID)
+        public async Task CheckUpdatedBook(string ISBN,Guid ID)
         {
             var ExistingBook = await _context.Books.FirstOrDefaultAsync(x => x.BookISBN == ISBN);
 
@@ -85,8 +86,8 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             var query = _context.Books
                 .AsNoTracking()
                 .AsQueryable();
-            var AllEmpty = string.IsNullOrWhiteSpace(Genre) && string.IsNullOrWhiteSpace(Writer) && string.IsNullOrWhiteSpace(Name);
-            if (AllEmpty) { throw new BusinessException(LibraryDomainErrorCodes.BookNotFound); }
+            //var AllEmpty = string.IsNullOrWhiteSpace(Genre) && string.IsNullOrWhiteSpace(Writer) && string.IsNullOrWhiteSpace(Name);
+            //if (AllEmpty) { throw new BusinessException(LibraryDomainErrorCodes.BookNotFound); }
             if (!string.IsNullOrWhiteSpace(Genre))
                 query = query.Where(b => b.Genre == Genre);
 
@@ -96,27 +97,18 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             if (!string.IsNullOrWhiteSpace(Name))
                 query = query.Where(b => b.Name.Contains(Name));
 
-            List<Book> bookListFilterDtos = await query
-            .Select(b => new Book
-                {
-                    Name = b.Name,
-                    Genre = b.Genre,
-                    Writer = b.Writer
-                })
-                .ToListAsync();
-
-            return bookListFilterDtos;
+            return await query.ToListAsync();
         }
         public async Task SaveBookDataAsync()
         {
             await _context.SaveChangesAsync();
         }
-        public async Task<UserBook> GetActiveBorrowAsync(int UserBookId)
+        public async Task<UserBook> GetActiveBorrowAsync(Guid UserBookId)
         {
-            var borrowRecord = await _context.UserBook
+            var borrowRecord = await _context.UserBook.Include(x => x.Fine)
                 .FirstOrDefaultAsync(x =>
                     x.Id == UserBookId &&
-                    !x.IsReturned);
+                    x.IsReturned == false);
 
             if (borrowRecord == null)
             {
@@ -124,6 +116,12 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             }
             
             return borrowRecord;
+        }
+        public async Task<int> GetActiveBorrowByUserAsync(Guid UserId)
+        {
+            var activeBorrowCount = await _context.UserBook
+            .CountAsync(ub => ub.UserId == UserId && !ub.IsReturned);
+            return activeBorrowCount;
         }
     }
 }

@@ -11,7 +11,7 @@ namespace LibraryManagement.Application.Contracts.DTOs.User_DTOs
         public string Surname { get; set; } = string.Empty;
         
         public string Password { get; set; } = string.Empty;
-        public MembershipType MembershipType { get; set; }
+        public Guid MembershipType { get; set; }
     }
     public class UserCreateDto : UserBaseDto
     {

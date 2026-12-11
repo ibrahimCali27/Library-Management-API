@@ -28,5 +28,6 @@
   "Library.Error:40001": "Cezayı ödemek için yeterli bakiye yoktur.",
   "Library.Error:40002": "Cezayı ödemeden önce lütfen kitabı iade ediniz.",
   "Library.Error:40003": "Ceza üretilmemiştir.",
-  "Library.Error:40004": "Ceza çoktan ödenmiştir."
+  "Library.Error:40004": "Ceza çoktan ödenmiştir.",
+  "Library.Error:40005": "Ceza ödenmelidir."
 }

@@ -25,7 +25,7 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             _context.UserBook.Add(userBook);
             await _context.SaveChangesAsync();
         }
-        public async Task<int> GetBorrowCount(int userId)
+        public async Task<int> GetBorrowCount(Guid userId)
         {
             return await _context.UserBook
                 .CountAsync(x => x.UserId == userId && !x.IsReturned);
@@ -45,7 +45,7 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
                 .Where(ub => !ub.IsReturned && ub.ReturnDate < currentDate)
                 .ToListAsync();
         }
-        public async Task<List<UserBook>> BorrowBooksRecordAsync(int UserId)
+        public async Task<List<UserBook>> BorrowBooksRecordAsync(Guid UserId)
         {
             var BorrowedBooks = await _context.UserBook
                 .Where(x => !x.IsReturned).Where(x => x.UserId == UserId)

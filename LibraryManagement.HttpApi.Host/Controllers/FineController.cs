@@ -36,7 +36,7 @@ namespace LibraryManagement.Controllers
         }
         [Authorize]
         [HttpPut("pay-fine/{UserBookId}")]
-        public async Task<IActionResult> PayFine(int UserBookId, PayFineDto dto)
+        public async Task<IActionResult> PayFine(Guid UserBookId, PayFineDto dto)
         {
             var result = await _fineService.PayAsync(UserBookId, dto);
             return Ok(result);
@@ -45,12 +45,13 @@ namespace LibraryManagement.Controllers
         [HttpPost("fines/me")]
         [HttpGet("me")]
         [HttpGet]
-        public async Task<ActionResult<List<FineDto>>> GetFinesAsync([FromQuery] int userId)
+        public async Task<ActionResult<List<FineDto>>> GetFinesAsync([FromQuery] Guid userId)
         {
             var currentUserId = _userAppService.GetRequiredUserId(); // or claim lookup
             var isAdmin = User.IsInRole("Admin");
-
-            if (userId >= 0)
+            
+            
+            if (userId != currentUserId)
             {
                 if (!isAdmin)
                 {
@@ -60,9 +61,9 @@ namespace LibraryManagement.Controllers
                 var adminFines = await _fineService.ViewAsync(userId);
                 return Ok(adminFines);
             }
-
             var myFines = await _fineService.ViewAsync(currentUserId);
             return Ok(myFines);
+
         }
     }
 }

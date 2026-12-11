@@ -24,11 +24,9 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
 
             modelBuilder.Entity("LibraryManagement.Domain.Entities.Book", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("BookISBN")
                         .IsRequired()
@@ -43,6 +41,9 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -64,14 +65,15 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
 
             modelBuilder.Entity("LibraryManagement.Domain.Entities.Fine", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateOnly>("FineDate")
                         .HasColumnType("date");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsPaid")
                         .HasColumnType("bit");
@@ -82,8 +84,8 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("UserBookId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("UserBookId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -95,14 +97,15 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
 
             modelBuilder.Entity("LibraryManagement.Domain.Entities.Membership", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("BorrowLimit")
                         .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsUnlimited")
                         .HasColumnType("bit");
@@ -121,24 +124,27 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = new Guid("11111111-1111-1111-1111-111111111101"),
                             BorrowLimit = 3,
+                            IsDeleted = false,
                             IsUnlimited = false,
                             Price = 0m,
                             Type = 1
                         },
                         new
                         {
-                            Id = 2,
+                            Id = new Guid("11111111-1111-1111-1111-111111111102"),
                             BorrowLimit = 10,
+                            IsDeleted = false,
                             IsUnlimited = false,
                             Price = 99m,
                             Type = 2
                         },
                         new
                         {
-                            Id = 3,
+                            Id = new Guid("11111111-1111-1111-1111-111111111103"),
                             BorrowLimit = 0,
+                            IsDeleted = false,
                             IsUnlimited = true,
                             Price = 199m,
                             Type = 3
@@ -147,19 +153,20 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
 
             modelBuilder.Entity("LibraryManagement.Domain.Entities.User", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
-                    b.Property<int>("MembershipId")
-                        .HasColumnType("int");
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("MembershipId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -193,17 +200,18 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
 
             modelBuilder.Entity("LibraryManagement.Domain.Entities.UserBook", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("uniqueidentifier");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("BookId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("BookId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateOnly>("BorrowDate")
                         .HasColumnType("date");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsReturned")
                         .HasColumnType("bit");
@@ -214,8 +222,8 @@ namespace LibraryManagement.EntityFrameworkCore.Migrations
                     b.Property<DateOnly>("ReturnedDate")
                         .HasColumnType("date");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 

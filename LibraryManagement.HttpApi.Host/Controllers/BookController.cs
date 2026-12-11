@@ -13,7 +13,7 @@ namespace LibraryManagement.Controllers
     {
         [HttpPut("api/books/{bookId}/borrow")]
         public async Task<IActionResult> BorrowBookAsync(
-            [FromRoute] int bookId)
+            [FromRoute] Guid bookId)
         {
             var result = await bookService.BorrowAsync(bookId);
             return ToActionResult(result);
@@ -21,7 +21,7 @@ namespace LibraryManagement.Controllers
 
         [HttpPut("api/borrows/{borrowId}/return")]
         public async Task<IActionResult> ReturnBookAsync(
-            [FromBody] int borrowId)
+            [FromRoute] Guid borrowId)
         {
             var result = await bookService.ReturnAsync(borrowId);
             return ToActionResult(result);
@@ -39,7 +39,7 @@ namespace LibraryManagement.Controllers
         [Authorize(Roles = "Admin")]
         [HttpDelete("books/{id}")]
         public async Task<IActionResult> DeleteBookAsync(
-            [FromRoute] int id)
+            [FromRoute] Guid id)
         {
             var result = await bookService.DeleteAsync(id);
             return Ok(result);
@@ -48,7 +48,7 @@ namespace LibraryManagement.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPut("books/{id}")]
         public async Task<IActionResult> UpdateBookAsync(
-            [FromRoute] int id,
+            [FromRoute] Guid id,
             [FromBody] BookUpdateDto dto
             )
         {
@@ -65,7 +65,7 @@ namespace LibraryManagement.Controllers
         }
         [HttpGet("books/{id}")]
         public async Task<IActionResult> GetBookAsync(
-            [FromQuery] int id)
+            [FromQuery] Guid id)
         {
             var book = await bookService.GetAsync(id);
             return Ok(book);

@@ -5,7 +5,7 @@ namespace LibraryManagement.Domain.Entities
 {
     public class User
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         public string Email { get; set; }
         public string PasswordHash { get; set; }
         public UserType UserType { get; set; }
@@ -13,9 +13,10 @@ namespace LibraryManagement.Domain.Entities
         public string Surname { get; set; }
         public DateOnly RegisterDate { get; set; }
 
-        public int MembershipId { get; set; }
+        public Guid MembershipId { get; set; }
         public Membership Membership { get; set; }
-        
+        public bool IsDeleted { get; set; }
+
         public ICollection<UserBook> UserBooks { get; set; }
 
 

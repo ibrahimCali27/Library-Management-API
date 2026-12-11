@@ -8,7 +8,7 @@ namespace LibraryManagement.Domain.IRepositories
 {
     public interface IUserRepository
     {
-        public Task<User?> GetByIdAsync(int UserId);
+        public Task<User?> GetByIdAsync(Guid UserId);
         public Task<User?> CheckUserExists(string Email);
         public Task CreateUserAsync(User user);
         public Task UpdateAsync(User user);

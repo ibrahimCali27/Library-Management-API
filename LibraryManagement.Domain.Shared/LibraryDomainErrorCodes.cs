@@ -37,7 +37,7 @@ namespace LibraryManagement.Domain.Shared
         public const string BookNotReturned = $"{Prefix}:40002";
         public const string FineNotCreated = $"{Prefix}:40003";
         public const string FineAlreadyPaid = $"{Prefix}:40004";
-
+        public const string FineMustPaid = $"{Prefix}:40005";
 
     }
 }

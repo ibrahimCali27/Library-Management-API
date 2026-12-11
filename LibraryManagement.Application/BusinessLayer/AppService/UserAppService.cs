@@ -56,7 +56,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 Surname = dto.Surname,
                 Email = dto.Email,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-                MembershipId = (int)dto.MembershipType,
+                MembershipId = dto.MembershipType,
                 RegisterDate = DateOnly.FromDateTime(DateTime.Now)
             };
 
@@ -83,7 +83,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             {
                 throw new ValidationException(validationResult.Errors);
             }
-            int userID = _currentUser.GetRequiredUserId();
+            var userID = _currentUser.GetRequiredUserId();
             var user = await _userRepository.GetByIdAsync(userID);
             _UserDomainService.UserNullCheck(user);
             
@@ -113,7 +113,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             {
                 throw new ValidationException(validationResult.Errors);
             }
-            int UserId = _currentUser.GetRequiredUserId();
+            Guid UserId = _currentUser.GetRequiredUserId();
             var User = await _userRepository.GetByIdWithMembershipAsync(UserId);
             _UserDomainService.UserNullCheck(User);
 
@@ -156,7 +156,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
                 }
             };
         }
-        public async Task<ApiResult> DeleteUserAsync(int id)
+        public async Task<ApiResult> DeleteUserAsync(Guid id)
         {
             await _userRepository.CheckDeleteConditionsAsync(id);
             await _userRepository.DeleteByIdAsync(id);

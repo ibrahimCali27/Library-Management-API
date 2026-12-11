@@ -84,7 +84,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             };
         }
 
-        public async Task<ApiResults<Fine>> PayAsync(int userBookId, PayFineDto dto)
+        public async Task<ApiResults<FineDto>> PayAsync(Guid userBookId, PayFineDto dto)
         {
             if (!_currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(_currentUser.UserId))
             {
@@ -92,22 +92,22 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             }
 
 
-            if (!int.TryParse(_currentUser.UserId, out int tokenUserId))
+            if (!Guid.TryParse(_currentUser.UserId, out Guid tokenUserId))
             {
                 throw new BusinessException(LibraryDomainErrorCodes.UserNotFound);
             }
 
             var fineToPay = await FineRepository.GetFineToPay(tokenUserId, userBookId);
             decimal payment = dto.Payment;
-            
+            var FineToPay = Mapper.Map<FineDto>(fineToPay);
             FineDomainService.CheckFinePayment(fineToPay, payment);
 
             await FineRepository.SaveFineDataAsync();
-            return new ApiResults<Fine>
+            return new ApiResults<FineDto>
             {
                 Success = true,
                 Message = "Ceza başarıyla ödendi.",
-                Data = fineToPay
+                Data = FineToPay
             };
         }
 
@@ -148,7 +148,7 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
         }
 
         // 4. KULLANICI / ADMIN İŞLEMİ: Normal kullanıcı yalnızca kendi ID'sini görür
-        public async Task<ApiResults<List<FineDto>>> ViewAsync(int id)
+        public async Task<ApiResults<List<FineDto>>> ViewAsync(Guid id)
         {
             var fines = await FineRepository.GetByUserIdAsync(id);
             var fineDtos = Mapper.Map<List<FineDto>>(fines);

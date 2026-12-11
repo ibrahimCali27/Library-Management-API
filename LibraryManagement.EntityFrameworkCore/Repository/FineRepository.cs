@@ -21,11 +21,11 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             _context = context;
             httpContextAccessor = HttpContextAccessor;
         }
-        public Task<Fine> GetFineToPay(int UserId,int UserBookId)
+        public Task<Fine> GetFineToPay(Guid UserId,Guid UserBookId)
         {
             return _context.Fines.Include(x => x.UserBook).FirstOrDefaultAsync(x => x.UserBookId == UserBookId && x.UserBook.UserId == UserId);
         }
-        public async Task<List<Fine>> GetByUserIdAsync(int userId)
+        public async Task<List<Fine>> GetByUserIdAsync(Guid userId)
         {
             return await _context.Fines
                 .Include(f => f.UserBook)
@@ -33,7 +33,7 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
                 .ToListAsync();
         }
 
-        public async Task<List<int>> GetAllUserBookIdsAsync()
+        public async Task<List<Guid>> GetAllUserBookIdsAsync()
         {
             return await _context.Fines
                 .Select(f => f.UserBookId)
@@ -55,7 +55,7 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
                 .ToListAsync();
         }
 
-        public async Task<Fine> CreateFine(int Id)
+        public async Task<Fine> CreateFine(Guid Id)
         {
             var fine = new Fine
             {

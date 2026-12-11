@@ -8,13 +8,13 @@ namespace LibraryManagement.Application.Contracts.Validators.BookValidations
         public BookListFilterValidator()
         {
             RuleFor(x => x.Name)
-                .MaximumLength(100);
+                .MaximumLength(100).When(x => !string.IsNullOrWhiteSpace(x.Name));
 
             RuleFor(x => x.Writer)
-                .MaximumLength(100);
+                .MaximumLength(100).When(x=>!string.IsNullOrWhiteSpace(x.Writer));
 
             RuleFor(x => x.Genre)
-                .MaximumLength(100);
+                .MaximumLength(100).When(x => !string.IsNullOrWhiteSpace(x.Genre)); 
         }
     }
 }
