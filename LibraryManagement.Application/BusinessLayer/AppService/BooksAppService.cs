@@ -146,8 +146,8 @@ namespace LibraryManagement.Application.BusinessLayer.AppService
             {
                 throw new ValidationException(validationResult.Errors);
             }
-            await _bookRepository.CheckExistingBookAsync(dto.BookISBN);
-            var ExistingBook = await _bookRepository.UpdateBookAsync(dto.Id,dto.BookISBN);
+            await _bookRepository.CheckUpdatedBook(dto.BookISBN,BookId);
+            var ExistingBook = await _bookRepository.UpdateBookAsync(BookId,dto.BookISBN);
             bool noChanges =
             ExistingBook.Name == dto.Name &&
             ExistingBook.Writer == dto.Writer &&

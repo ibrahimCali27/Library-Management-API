@@ -11,8 +11,6 @@ namespace LibraryManagement.Application.Contracts.Validators.BookValidations
     {
         public BookUpdateValidator()
         {
-            RuleFor(x => x.Id)
-                .NotEmpty();
             RuleFor(x => x.Name)
                 .NotEmpty()
                 .MaximumLength(100);

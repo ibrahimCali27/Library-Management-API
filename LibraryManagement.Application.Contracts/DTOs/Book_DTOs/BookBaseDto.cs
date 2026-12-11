@@ -16,6 +16,6 @@ namespace LibraryManagement.Application.Contracts.DTOs.Book_DTOs
     public class BookCreateDto : BookBaseDto { }
     public class BookUpdateDto : BookBaseDto 
     {
-        public int Id { get; set; }
+
     }
 }

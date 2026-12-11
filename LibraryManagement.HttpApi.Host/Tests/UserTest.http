@@ -1,26 +1,26 @@
 ﻿@LibraryManagement_HostAddress = https://localhost:7199
-@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJhYmNkZWZnaGloQGhvdG1haWwuY29tIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsImV4cCI6MTc5NjkxNDE2MywiaXNzIjoiaHR0cHM6Ly9hcGkuaWJyYWhpbWNhbGkuY29tIiwiYXVkIjoiaHR0cHM6Ly93d3cuaWJyYWhpbWNhbGkuY29tIn0.ImTN5SVF2chGD2XgcOpHzGn3bf-qxszZLeiNZNruVso
+@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjMiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJhYmNkZWZnaGlqQGhvdG1haWwuY29tIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3OTY5NzUzMjUsImlzcyI6Imh0dHBzOi8vYXBpLmlicmFoaW1jYWxpLmNvbSIsImF1ZCI6Imh0dHBzOi8vd3d3LmlicmFoaW1jYWxpLmNvbSJ9.-h2gzE51wtEmS3jPi78WYDfQRhUtaPH_VOLfzsNl8Vw
 POST {{LibraryManagement_HostAddress}}/api/auth/register
 Content-Type: application/json
 {
-  "Name":"İbrahim",
-  "Surname":"Çalı",
-  "Email":"abcdefghi@hotmail.com",
-  "Password":"12345678901",
+  "Name":"ABC",
+  "Surname":"DEF",
+  "Email":"abcdefghij@hotmail.com",
+  "Password":"1234567890",
   "MembershipType":2
 }
-###
+###User
 POST {{LibraryManagement_HostAddress}}/api/auth/login
 Content-Type:application/json
 {
   "Email":"abcdefghih@hotmail.com",
   "Password":"1234567890"
 }
-###
+###Admin
 POST {{LibraryManagement_HostAddress}}/api/auth/login
 Content-Type:application/json
 {
-  "Email":"abcdefghih@hotmail.com",
+  "Email":"abcdefghij@hotmail.com",
   "Password":"1234567890"
 }
 ###

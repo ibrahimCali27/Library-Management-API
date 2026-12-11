@@ -1,25 +1,25 @@
 ﻿@LibraryManagement_HostAddress = https://localhost:7199
-@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJhYmNkZWZnaGlAaG90bWFpbC5jb20iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJVc2VyIiwiZXhwIjoxNzkzNzEwNTkxLCJpc3MiOiJodHRwczovL2FwaS5pYnJhaGltY2FsaS5jb20iLCJhdWQiOiJodHRwczovL3d3dy5pYnJhaGltY2FsaS5jb20ifQ.42wnnLpWlCKkRb2gkUz_vKJL-AZ-v5VTAlypTM9THrM
+@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjMiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJhYmNkZWZnaGlqQGhvdG1haWwuY29tIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3OTY5NzUzMjUsImlzcyI6Imh0dHBzOi8vYXBpLmlicmFoaW1jYWxpLmNvbSIsImF1ZCI6Imh0dHBzOi8vd3d3LmlicmFoaW1jYWxpLmNvbSJ9.-h2gzE51wtEmS3jPi78WYDfQRhUtaPH_VOLfzsNl8Vw
 POST {{LibraryManagement_HostAddress}}/api/books
 Authorization: Bearer {{Token}}
 Content-Type:application/json
 {
-  "Name":"Book3",
-  "Writer":"Writer2",
+  "Name":"Book2",
+  "Writer":"Writer1",
   "Genre":"Genre1",
   "Count":10,
-  "BookISBN":"1234567891236"
+  "BookISBN":"1234567891237"
 }
 ###
-PUT {{LibraryManagement_HostAddress}}/api/books/{id}
+PUT {{LibraryManagement_HostAddress}}/api/books/2
 Authorization: Bearer {{Token}}
 Content-Type:application/json
 {
-  "Name":"Book1",
+  "Name":"Book2",
   "Writer":"Writer1",
   "Genre":"Genre1",
   "Count":5,
-  "BookISBN":"1234567891234"
+  "BookISBN":"1234567891237"
 }
 
 ###

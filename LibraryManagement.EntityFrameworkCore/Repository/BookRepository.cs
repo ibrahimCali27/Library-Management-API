@@ -46,7 +46,7 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
         //Delete Book Repository
         public async Task CheckExistingBookAsync(string BookISBN)
         {
-            {
+            
                 var ExistingBook = await _context.Books.FirstOrDefaultAsync(x => x.BookISBN == BookISBN);
 
                 if (ExistingBook != null)
@@ -54,7 +54,7 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
                     throw new BusinessException(LibraryDomainErrorCodes.BookAlreadyExists);
                 }
 
-            }
+            
         }
         public async Task<int> DeleteBookCountAsync(int id)
         {
@@ -68,8 +68,17 @@ namespace LibraryManagement.EntityFrameworkCore.Repository
             Book ExistingBook = await _context.Books.FirstOrDefaultAsync(x => x.Id == Id);
             if (ExistingBook == null) { throw new BusinessException(LibraryDomainErrorCodes.BookNotFound); }
             Book ExistingISBN = await _context.Books.FirstOrDefaultAsync(x =>x.BookISBN == BookISBN);
-            if(ExistingISBN != null) throw new BusinessException(LibraryDomainErrorCodes.ISBNAlreadyExists);
+            if(ExistingISBN != null && ExistingISBN.Id != ExistingBook.Id) throw new BusinessException(LibraryDomainErrorCodes.ISBNAlreadyExists);
             return ExistingBook;
+        }
+        public async Task CheckUpdatedBook(string ISBN,int ID)
+        {
+            var ExistingBook = await _context.Books.FirstOrDefaultAsync(x => x.BookISBN == ISBN);
+
+            if (ExistingBook != null && ExistingBook.Id != ID)
+            {
+                throw new BusinessException(LibraryDomainErrorCodes.BookAlreadyExists);
+            }
         }
         public async Task<List<Book>> GetFilteredBooksAsync(string Genre, string Writer, string Name)
         {

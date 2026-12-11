@@ -11,7 +11,7 @@ namespace LibraryManagement.Controllers
     [Route("api")]
     public class BookController(IBookAppService bookService) : ControllerBase
     {
-        [HttpPut("api/books/{id}/borrow")]
+        [HttpPut("api/books/{bookId}/borrow")]
         public async Task<IActionResult> BorrowBookAsync(
             [FromRoute] int bookId)
         {
@@ -19,7 +19,7 @@ namespace LibraryManagement.Controllers
             return ToActionResult(result);
         }
 
-        [HttpPut("api/borrows/{id}/return")]
+        [HttpPut("api/borrows/{borrowId}/return")]
         public async Task<IActionResult> ReturnBookAsync(
             [FromBody] int borrowId)
         {
